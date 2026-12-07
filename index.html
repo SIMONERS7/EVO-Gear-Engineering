@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EVO Gear Engineering · Cybersecurity, AI e Difesa · Roma</title>
+<meta name="description" content="EVO Gear Engineering è un'unità d'élite di ingegneria digitale con sede a Roma: cybersecurity, intelligenza artificiale, difesa, banking, telco e ricerca & sviluppo. Progetti end-to-end, dal requisito alla versione 3.0.">
+<meta name="theme-color" content="#05070B">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="EVO Gear Engineering">
+<meta property="og:title" content="EVO Gear Engineering · Ingegneria digitale per scenari critici">
+<meta property="og:description" content="Cybersecurity, intelligenza artificiale, difesa. Un'unità d'élite che porta le tecnologie appena emerse in progetti seri, strutturati ed esclusivi.">
+<meta property="og:image" content="https://simoners7.github.io/evo-gear-engineering/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://simoners7.github.io/evo-gear-engineering/"><meta property="og:url" content="https://simoners7.github.io/evo-gear-engineering/">
+<style>
+:root{
+  color-scheme: dark;
+  --ink:#05070B;
+  --ink-2:#0A0E15;
+  --panel:#0D131D;
+  --line:rgba(120,170,255,.14);
+  --line-2:rgba(120,170,255,.26);
+  --white:#F4F7FB;
+  --muted:#A3B3C9;
+  --dim:#6F819B;
+  --blue:#1E6BFF;
+  --cyan:#00E5FF;
+  --red:#FF2D3D;
+  --orange:#FF7A1A;
+  --fluo:#3DFFB4;
+  --hot:linear-gradient(90deg,var(--orange),var(--red));
+  --cool:linear-gradient(90deg,var(--cyan),var(--blue));
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --wrap:1200px;
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--white);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--cyan);color:var(--ink)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+.eyebrow::before{content:"// "}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.05}
+h2{font-size:clamp(32px,5.2vw,58px);font-weight:800}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:62ch}
+.grad-hot{background:var(--hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-cool{background:var(--cool);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{position:relative;padding:110px 0}
+.sec-head{display:grid;gap:18px;margin-bottom:56px}
+
+/* ---------- pulsanti ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;font-family:inherit}
+.btn-hot{background:var(--hot);color:#fff;box-shadow:0 0 0 rgba(255,45,61,0)}
+.btn-hot:hover{transform:translateY(-1px);box-shadow:0 10px 40px -10px rgba(255,60,40,.7)}
+.btn-ghost{border-color:var(--line-2);color:var(--white);background:rgba(13,19,29,.6);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:var(--cyan);box-shadow:0 0 30px -8px rgba(0,229,255,.6)}
+
+/* ---------- header ---------- */
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.top.scrolled{background:rgba(5,7,11,.78);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:38px;height:38px}
+.brand b{display:block;font-size:17px;letter-spacing:.02em;font-weight:800}
+.brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.42em;color:var(--muted);margin-top:1px}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:550;transition:color .2s}
+.menu a:hover{color:var(--white)}
+.menu .btn{color:#fff;min-height:40px;padding:0 18px;font-size:14px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line-2);border-radius:12px;background:transparent;color:var(--white);cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .25s,opacity .25s}
+@media (max-width:900px){
+  .burger{display:block}
+  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;padding:12px 20px 24px;background:rgba(5,7,11,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  .menu a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:16px}
+  .menu .btn{margin-top:16px;justify-content:center;min-height:48px;border-bottom:0}
+  .nav-open .menu{opacity:1;transform:none;pointer-events:auto}
+  .nav-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .nav-open .burger span:nth-child(2){opacity:0}
+  .nav-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+}
+
+/* ---------- hero ---------- */
+.hero{min-height:clamp(680px,100svh,1000px);display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+#circuit{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(60% 55% at 75% 40%,rgba(30,107,255,.20),transparent 70%),
+  radial-gradient(40% 40% at 10% 90%,rgba(255,45,61,.10),transparent 70%),
+  linear-gradient(180deg,transparent 60%,var(--ink))}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.45fr .85fr;gap:40px;align-items:center;width:100%}
+.hero .wrap>*{min-width:0}
+.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.up.d1{animation-delay:.08s}.up.d2{animation-delay:.16s}.up.d3{animation-delay:.24s}.up.d4{animation-delay:.36s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.hero h1{font-size:clamp(42px,6.2vw,78px);font-weight:850;letter-spacing:-.045em;margin:22px 0 24px}
+.hero h1 .line{display:block}
+.hero .lead{margin-bottom:34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hud{position:relative;border:1px solid var(--line-2);border-radius:18px;background:linear-gradient(180deg,rgba(13,19,29,.82),rgba(8,12,19,.72));backdrop-filter:blur(10px);padding:22px;font-family:var(--mono);font-size:12.5px;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.02)}
+.hud::before,.hud::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--cyan);opacity:.8}
+.hud::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
+.hud::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-radius:0 0 18px 0}
+.hud-top{display:flex;justify-content:space-between;color:var(--dim);letter-spacing:.14em;font-size:11px;margin-bottom:18px}
+.hud-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.hud-row span:first-child{color:var(--muted)}
+.ok{color:var(--fluo)}.warn{color:var(--orange)}.cy{color:var(--cyan)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:8px;box-shadow:0 0 10px currentColor;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.hud-log{margin-top:14px;height:96px;overflow:hidden;color:var(--dim);line-height:1.75;mask-image:linear-gradient(180deg,transparent,#000 35%)}
+.hud-log b{color:var(--cyan);font-weight:400}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hud{max-width:520px}}
+
+/* ---------- ecosistema ---------- */
+.eco{padding:46px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink-2)}
+.eco .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px}
+.eco p{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);max-width:260px}
+.eco ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center}
+.eco li{font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:-.02em;color:#C9D4E3;opacity:.78;transition:opacity .2s,color .2s}
+.eco li:hover{opacity:1;color:var(--white)}
+
+/* ---------- domini ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+.card{position:relative;padding:26px 24px 24px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,var(--panel),var(--ink-2));overflow:hidden;transition:border-color .3s,transform .3s}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),var(--c,var(--cyan)),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+.card .id{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);margin-bottom:26px}
+.card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--c,var(--cyan));margin-bottom:20px;background:rgba(0,229,255,.04)}
+.card .ico svg{width:22px;height:22px}
+.card h3{font-size:21px;margin-bottom:10px;letter-spacing:-.02em}
+.card p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:4px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.card.hot{--c:var(--red)}
+.card.hot .ico{background:rgba(255,45,61,.06)}
+.card.hot .id .lv{color:var(--red)}
+.card.org{--c:var(--orange)}
+
+/* ---------- metodo ---------- */
+.metodo{background:linear-gradient(180deg,var(--ink),var(--ink-2) 40%,var(--ink))}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
+.steps li{position:relative;padding:30px 22px 30px 0;border-top:1px solid var(--line-2)}
+.steps li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.7)}
+.steps li:last-child::before{border-color:var(--orange);box-shadow:0 0 16px rgba(255,122,26,.9)}
+.steps .n{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.16em}
+.steps li:last-child .n{color:var(--orange)}
+.steps h3{font-size:20px;margin:10px 0 8px}
+.steps p{margin:0;color:var(--muted);font-size:14.5px}
+.steps li:nth-child(n+5){margin-top:28px}
+.ver{display:flex;gap:8px;margin-top:12px}
+.ver span{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,122,26,.5);color:var(--orange)}
+.scan{position:absolute;top:-1px;left:0;height:1px;width:140px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:scan 6s linear infinite}
+@keyframes scan{from{transform:translateX(-140px)}to{transform:translateX(1200px)}}
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr;padding-left:22px}
+  .steps li{border-top:0;border-left:1px solid var(--line-2);padding:0 0 34px 26px;margin:0!important}
+  .steps li::before{top:2px;left:-6px}
+  .scan{display:none}
+}
+
+/* ---------- lab ---------- */
+.lab .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+@media (max-width:900px){.lab .wrap{grid-template-columns:1fr;gap:48px}}
+.specs{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:2px}
+.specs li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.specs li:last-child{border-bottom:1px solid var(--line)}
+.specs .k{font-family:var(--mono);font-size:12px;color:var(--orange);padding-top:3px}
+.specs b{display:block;font-size:17px;margin-bottom:4px}
+.specs span{color:var(--muted);font-size:15px}
+.radar-box{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.radar{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line-2);background:
+  radial-gradient(circle,transparent 0 24.5%,var(--line) 25% 25.3%,transparent 25.6% 49.5%,var(--line) 50% 50.3%,transparent 50.6% 74.5%,var(--line) 75% 75.3%,transparent 75.6%),
+  linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,
+  linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,
+  radial-gradient(circle,rgba(30,107,255,.14),transparent 70%);overflow:hidden}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,229,255,.38),rgba(0,229,255,0) 70deg,transparent 360deg);animation:spin 4.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blip{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan);animation:ping 4.5s infinite}
+.blip.r{background:var(--red);box-shadow:0 0 18px var(--red)}
+.blip.o{background:var(--orange);box-shadow:0 0 18px var(--orange)}
+@keyframes ping{0%,100%{opacity:.25;transform:scale(.8)}12%{opacity:1;transform:scale(1.25)}40%{opacity:.6;transform:scale(1)}}
+.radar-label{position:absolute;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);background:rgba(5,7,11,.8);border:1px solid var(--line);padding:4px 8px;border-radius:6px;white-space:nowrap}
+.core{position:absolute;inset:50%;width:74px;height:74px;margin:-37px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,122,26,.35),rgba(5,7,11,.95) 70%);border:1px solid rgba(255,122,26,.6);box-shadow:0 0 40px rgba(255,80,30,.45)}
+.core svg{width:40px;height:40px}
+
+/* ---------- unità ---------- */
+.unit{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.unit h2{font-size:clamp(40px,7vw,86px);max-width:14ch}
+.unit .lead{margin-top:28px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+@media (max-width:800px){.pillars{grid-template-columns:1fr}}
+.pillar{padding:26px;border-radius:var(--r);border:1px solid var(--line);background:rgba(5,7,11,.55)}
+.pillar .mono{font-size:11px;letter-spacing:.2em;color:var(--cyan)}
+.pillar h3{font-size:22px;margin:12px 0 8px}
+.pillar p{margin:0;color:var(--muted);font-size:15px}
+.bigword{position:absolute;right:-2vw;bottom:-3vw;font-weight:900;font-size:22vw;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(120,170,255,.08);pointer-events:none;user-select:none}
+
+/* ---------- contatti ---------- */
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+@media (max-width:900px){.contact .wrap{grid-template-columns:1fr;gap:40px}}
+.channel{margin-top:32px;display:grid;gap:12px}
+.channel a,.channel div{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--ink-2);font-size:15px}
+.channel a:hover{border-color:var(--cyan)}
+.channel .mono{font-size:11px;color:var(--dim);letter-spacing:.14em;min-width:58px}
+form.secure{padding:28px;border:1px solid var(--line-2);border-radius:18px;background:linear-gradient(180deg,var(--panel),var(--ink-2));display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:600px){form.secure{grid-template-columns:1fr;padding:20px}}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--ink);color:var(--white);font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.15)}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.form-foot small{color:var(--dim);font-size:12.5px;max-width:40ch}
+
+/* ---------- footer ---------- */
+footer{padding:48px 0 40px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer nav{display:flex;gap:20px}
+footer a{text-decoration:none;color:var(--muted)}
+footer a:hover{color:var(--white)}
+
+/* ---------- assistente EVA ---------- */
+.eva-btn{position:fixed;right:20px;bottom:20px;z-index:60;width:64px;height:64px;border-radius:50%;border:1px solid rgba(0,229,255,.5);background:radial-gradient(circle at 50% 50%,#0B2B4A,#05070B 70%);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(0,229,255,.5),0 12px 40px -10px rgba(0,229,255,.6);animation:halo 3s infinite}
+.eva-btn::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(0,229,255,.55);animation:spin 12s linear infinite}
+.eva-btn i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#fff,var(--cyan) 45%,var(--blue));box-shadow:0 0 18px var(--cyan),0 0 40px var(--blue)}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(0,229,255,.45),0 12px 40px -10px rgba(0,229,255,.6)}70%{box-shadow:0 0 0 18px rgba(0,229,255,0),0 12px 40px -10px rgba(0,229,255,.6)}100%{box-shadow:0 0 0 0 rgba(0,229,255,0),0 12px 40px -10px rgba(0,229,255,.6)}}
+.eva{position:fixed;right:20px;bottom:96px;z-index:60;width:min(380px,calc(100vw - 40px));max-height:min(560px,calc(100vh - 130px));display:flex;flex-direction:column;border-radius:18px;border:1px solid rgba(0,229,255,.35);background:rgba(6,10,16,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 90px -20px rgba(0,0,0,.95),0 0 60px -20px rgba(0,229,255,.35);opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:opacity .25s,transform .25s}
+.eva.open{opacity:1;transform:none;pointer-events:auto}
+.eva-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.eva-head b{font-family:var(--mono);letter-spacing:.2em;font-size:13px}
+.eva-head small{display:block;font-family:var(--mono);font-size:10px;color:var(--fluo);letter-spacing:.14em;margin-top:2px}
+.eva-x{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--muted);cursor:pointer;font-size:18px}
+.eva-body{flex:1;overflow-y:auto;padding:16px 18px;display:grid;gap:10px;align-content:start;font-size:14.5px}
+.msg{max-width:88%;padding:10px 13px;border-radius:12px;line-height:1.5}
+.msg.bot{background:rgba(30,107,255,.12);border:1px solid rgba(30,107,255,.3);border-top-left-radius:3px}
+.msg.me{justify-self:end;background:rgba(255,122,26,.12);border:1px solid rgba(255,122,26,.35);border-top-right-radius:3px}
+.msg a{color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px}
+.chips button{font-family:var(--mono);font-size:11px;padding:7px 10px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--muted);cursor:pointer}
+.chips button:hover{border-color:var(--cyan);color:var(--white)}
+.eva-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.eva-in input{flex:1;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--ink);color:var(--white);font:inherit;font-size:16px}
+.eva-in button{min-width:44px;border-radius:10px;border:0;background:var(--cool);color:var(--ink);font-weight:800;cursor:pointer}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="no-js">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#1E6BFF"/></linearGradient>
+    <linearGradient id="lg-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF2D3D"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="26.5" fill="none" stroke="url(#lg-b)" stroke-width="5" stroke-dasharray="6.2 4.2" transform="rotate(-8 32 32)"/>
+      <circle cx="32" cy="32" r="21.5" fill="none" stroke="url(#lg-b)" stroke-width="1.6" opacity=".55"/>
+      <path d="M23 19.5V44.5M23 19.5H40M23 32H36.5M23 44.5H40" fill="none" stroke="#F4F7FB" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="40.5" cy="19.5" r="2.9" fill="#00E5FF"/><circle cx="37.5" cy="32" r="3.4" fill="url(#lg-r)"/><circle cx="40.5" cy="44.5" r="2.9" fill="#00E5FF"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#hero" aria-label="EVO Gear Engineering, torna all'inizio">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span><b>EVO GEAR</b><small>ENGINEERING</small></span>
+    </a>
+    <button class="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Navigazione principale">
+      <a href="#domini">Domini</a>
+      <a href="#metodo">Metodo</a>
+      <a href="#lab">R&amp;D Lab</a>
+      <a href="#unita">L'unità</a>
+      <a class="btn btn-hot" href="#contatti">Apri un canale</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <canvas id="circuit" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow up">Roma · Cyber · AI · Defense</span>
+        <h1 class="up d1">
+          <span class="line">Ingegneria digitale</span>
+          <span class="line">per <span class="grad-hot">scenari critici.</span></span>
+        </h1>
+        <p class="lead up d2">Un'unità d'élite di ingegneri, analisti e ricercatori. Progettiamo, costruiamo e difendiamo sistemi dove l'errore non è un'opzione: cybersecurity, intelligenza artificiale, difesa e infrastrutture strategiche.</p>
+        <div class="cta-row up d3">
+          <a class="btn btn-hot" href="#contatti">Apri un canale riservato <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#domini">Domini operativi</a>
+        </div>
+      </div>
+
+      <aside class="hud up d4" aria-label="Stato dei sistemi">
+        <div class="hud-top"><span>EVO://SYS-STATUS</span><span id="clock">--:--:-- CET</span></div>
+        <div class="hud-row"><span>THREAT MONITOR</span><span class="ok"><i class="dot"></i>ATTIVO</span></div>
+        <div class="hud-row"><span>AI CORE</span><span class="ok"><i class="dot"></i>ONLINE</span></div>
+        <div class="hud-row"><span>R&amp;D LAB</span><span class="cy"><i class="dot"></i>OPERATIVO</span></div>
+        <div class="hud-row"><span>CLASSIFICAZIONE</span><span class="warn">NEED-TO-KNOW</span></div>
+        <div class="hud-row"><span>DOMINI / FASI</span><span>08 / 08</span></div>
+        <div class="hud-log" id="log" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= ECOSISTEMA ================= -->
+  <div class="eco">
+    <div class="wrap">
+      <p>Abbiamo operato negli ecosistemi di</p>
+      <ul>
+        <li>Difesa &amp; Aerospazio</li>
+        <li>Consulenza enterprise</li>
+        <li>PA digitale</li>
+        <li>Finanza</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= DOMINI ================= -->
+  <section id="domini">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Domini operativi</span>
+        <h2 class="rv">Otto domini.<br><span class="grad-cool">Un solo standard: l'eccellenza.</span></h2>
+        <p class="lead rv">Lavoriamo dove la tecnologia incontra la sicurezza, il capitale e l'interesse nazionale. Ogni progetto è seguito da un team dedicato, con accesso riservato e tecnologie di ultima generazione.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card rv">
+          <div class="id"><span>D-01</span><span>CYBER</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Cybersecurity</h3>
+          <p>Sicurezza offensiva e difensiva: penetration test, red teaming, threat intelligence, hardening e risposta agli incidenti su infrastrutture critiche.</p>
+          <div class="tags"><span>RED TEAM</span><span>SOC</span><span>THREAT INTEL</span></div>
+        </article>
+        <article class="card rv">
+          <div class="id"><span>D-02</span><span>AI</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <h3>AI Innovation</h3>
+          <p>Modelli, agenti e pipeline di machine learning in produzione: analisi predittiva, automazione dei processi decisionali, assistenti IA su dati riservati.</p>
+          <div class="tags"><span>LLM</span><span>AGENTI</span><span>MLOPS</span></div>
+        </article>
+        <article class="card hot rv">
+          <div class="id"><span>D-03</span><span class="lv">RISERVATO</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></div>
+          <h3>Difesa &amp; Intelligence</h3>
+          <p>Sistemi per l'analisi di dati multi-sorgente, la situational awareness e il supporto alle decisioni in contesti ad alta sensibilità.</p>
+          <div class="tags"><span>C4ISR</span><span>OSINT</span><span>DATA FUSION</span></div>
+        </article>
+        <article class="card rv">
+          <div class="id"><span>D-04</span><span>MOBILE</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+          <h3>App Mobile</h3>
+          <p>App native e cross-platform sicure per progettazione: autenticazione forte, cifratura end-to-end, distribuzione enterprise.</p>
+          <div class="tags"><span>iOS</span><span>ANDROID</span><span>SECURE BY DESIGN</span></div>
+        </article>
+        <article class="card org rv">
+          <div class="id"><span>D-05</span><span>FINANCE</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 21h18"/></svg></div>
+          <h3>Banking &amp; Capital</h3>
+          <p>Piattaforme per istituti finanziari: integrazione con i sistemi core, antifrode, conformità DORA e PSD2, sistemi di trading a bassa latenza.</p>
+          <div class="tags"><span>ANTIFRODE</span><span>DORA</span><span>LOW LATENCY</span></div>
+        </article>
+        <article class="card rv">
+          <div class="id"><span>D-06</span><span>TELCO</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v9M8 22h8"/><circle cx="12" cy="11" r="2"/><path d="M7.8 6.8a6 6 0 000 8.4M16.2 6.8a6 6 0 010 8.4M4.9 3.9a10 10 0 000 14.2M19.1 3.9a10 10 0 010 14.2"/></svg></div>
+          <h3>Cyber-Telco</h3>
+          <p>Sicurezza e ingegneria per reti di telecomunicazione: 5G, core network, monitoraggio del traffico e protezione delle infrastrutture.</p>
+          <div class="tags"><span>5G</span><span>CORE NETWORK</span><span>SIGINT-READY</span></div>
+        </article>
+        <article class="card org rv">
+          <div class="id"><span>D-07</span><span>GAMING</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 5"/><path d="M3 21h18"/></svg></div>
+          <h3>Betting</h3>
+          <p>Piattaforme ad alto traffico: motori quote in tempo reale, rilevamento frodi, integrità dei dati e conformità ai requisiti ADM.</p>
+          <div class="tags"><span>REAL-TIME</span><span>RISK ENGINE</span><span>ADM</span></div>
+        </article>
+        <article class="card rv">
+          <div class="id"><span>D-08</span><span>LAB</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 001.3 2h12.4a1.5 1.5 0 001.3-2L14 9V3"/><path d="M7 15h10"/></svg></div>
+          <h3>Ricerca &amp; Sviluppo</h3>
+          <p>Il nostro laboratorio: cybersecurity e IA di nuova generazione, prototipi e proof of concept sulle tecnologie appena emerse.</p>
+          <div class="tags"><span>PoC</span><span>POST-QUANTUM</span><span>EDGE AI</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= METODO ================= -->
+  <section class="metodo" id="metodo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Metodo · Ciclo completo</span>
+        <h2 class="rv">Dal requisito<br>alla <span class="grad-hot">versione 3.0.</span></h2>
+        <p class="lead rv">Gestiamo l'intero processo digitale IT, senza passaggi di mano. Un solo interlocutore responsabile, dalla prima riga di requisito all'ultima evolutiva.</p>
+      </div>
+      <div style="position:relative"><span class="scan" aria-hidden="true"></span>
+      <ol class="steps">
+        <li class="rv"><span class="n">FASE 01</span><h3>Requirement</h3><p>Definiamo obiettivi, vincoli, rischi e criteri di successo insieme ai vostri stakeholder.</p></li>
+        <li class="rv"><span class="n">FASE 02</span><h3>Presentazione progetto</h3><p>Architettura, tempi e piano di rilascio presentati in modo chiaro e verificabile.</p></li>
+        <li class="rv"><span class="n">FASE 03</span><h3>Analisi tecnica</h3><p>Specifiche, modelli dei dati, threat model e scelte tecnologiche documentate.</p></li>
+        <li class="rv"><span class="n">FASE 04</span><h3>Sviluppo</h3><p>Cicli brevi, codice revisionato, sicurezza integrata fin dalla prima riga.</p></li>
+        <li class="rv"><span class="n">FASE 05</span><h3>Quality Assurance</h3><p>Test automatici, prove di carico e security testing prima di ogni rilascio.</p></li>
+        <li class="rv"><span class="n">FASE 06</span><h3>Rilascio</h3><p>Messa in produzione controllata, con monitoraggio e piano di rientro.</p></li>
+        <li class="rv"><span class="n">FASE 07</span><h3>Post-produzione</h3><p>Presidio, manutenzione e risposta rapida in caso di anomalie.</p></li>
+        <li class="rv"><span class="n">FASE 08</span><h3>Evolutive</h3><p>Il progetto cresce con voi: nuove funzioni e nuove major release.</p><div class="ver"><span>v2.0</span><span>v3.0</span></div></li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- ================= LAB ================= -->
+  <section class="lab" id="lab">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow rv">R&amp;D Lab</span>
+        <h2 class="rv" style="margin-top:18px">Dove nasce<br>la <span class="grad-cool">prossima tecnologia.</span></h2>
+        <p class="lead rv" style="margin-top:22px">Il nostro reparto di ricerca e sviluppo lavora soprattutto su cybersecurity e intelligenza artificiale. Ciò che oggi è sperimentale, domani è nei vostri sistemi.</p>
+        <ul class="specs">
+          <li class="rv"><span class="k">01</span><div><b>Hardware di ultima generazione</b><span>Potenza di calcolo dedicata ad addestramento, inferenza e simulazione.</span></div></li>
+          <li class="rv"><span class="k">02</span><div><b>Ambienti isolati</b><span>Laboratori separati per analisi di malware, red teaming e test distruttivi.</span></div></li>
+          <li class="rv"><span class="k">03</span><div><b>Tecnologie appena emerse</b><span>Agenti IA autonomi, crittografia post-quantum, edge AI: le valutiamo prima che diventino standard.</span></div></li>
+        </ul>
+      </div>
+      <div class="radar-box rv" aria-hidden="true">
+        <div class="radar"><div class="sweep"></div></div>
+        <span class="blip" style="left:30%;top:28%;animation-delay:.3s"></span>
+        <span class="blip r" style="left:72%;top:36%;animation-delay:1.1s"></span>
+        <span class="blip" style="left:64%;top:74%;animation-delay:2.2s"></span>
+        <span class="blip o" style="left:22%;top:66%;animation-delay:3.2s"></span>
+        <span class="radar-label" style="left:34%;top:21%">AI-CORE</span>
+        <span class="radar-label" style="left:60%;top:28%">THREAT · 0x3F</span>
+        <span class="radar-label" style="left:67%;top:79%">QUANTUM-SAFE</span>
+        <span class="radar-label" style="left:4%;top:71%">EDGE NODE</span>
+        <div class="core"><svg><use href="#logo"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= UNITÀ ================= -->
+  <section class="unit" id="unita">
+    <div class="bigword" aria-hidden="true">EVO</div>
+    <div class="wrap" style="position:relative">
+      <span class="eyebrow rv">L'unità</span>
+      <h2 class="rv" style="margin-top:18px">Non un'agenzia.<br><span class="grad-hot">Un'unità.</span></h2>
+      <p class="lead rv">Siamo un gruppo ristretto di giovani ingegneri e specialisti selezionati. Operatori indipendenti, abituati a entrare in contesti complessi, risolvere il problema e lasciare sistemi migliori di come li hanno trovati. Pochi progetti, scelti con cura, portati fino in fondo.</p>
+      <div class="pillars">
+        <div class="pillar rv"><span class="mono">01 · RISERVATEZZA</span><h3>Need-to-know</h3><p>NDA di default, accessi ridotti al minimo, nessun dettaglio dei progetti fuori dal perimetro del cliente.</p></div>
+        <div class="pillar rv"><span class="mono">02 · PRECISIONE</span><h3>Zero improvvisazione</h3><p>Processi strutturati, documentazione completa e qualità verificata in ogni fase.</p></div>
+        <div class="pillar rv"><span class="mono">03 · VELOCITÀ</span><h3>Innovazione adesso</h3><p>Portiamo nei progetti le tecnologie appena emerse, senza aspettare che diventino mainstream.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTATTI ================= -->
+  <section class="contact" id="contatti">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow rv">Contatti</span>
+        <h2 class="rv" style="margin-top:18px">Apri un<br><span class="grad-cool">canale riservato.</span></h2>
+        <p class="lead rv" style="margin-top:22px">Raccontateci il contesto. Rispondiamo personalmente, con discrezione, entro un giorno lavorativo.</p>
+        <div class="channel rv">
+          <a id="mail-link" href="#contatti"><span class="mono">EMAIL</span><span id="mail-text">attiva JavaScript per vedere l'indirizzo</span></a>
+          <div><span class="mono">SEDE</span><span>Roma, Italia</span></div>
+        </div>
+      </div>
+      <form class="secure rv" id="form" novalidate>
+        <div class="field"><label for="f-nome">Nome e cognome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+        <div class="field"><label for="f-org">Organizzazione</label><input id="f-org" name="organizzazione" autocomplete="organization"></div>
+        <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-ambito">Ambito</label>
+          <select id="f-ambito" name="ambito">
+            <option>Cybersecurity</option><option>AI Innovation</option><option>Difesa &amp; Intelligence</option><option>App Mobile</option><option>Banking &amp; Capital</option><option>Cyber-Telco</option><option>Betting</option><option>Ricerca &amp; Sviluppo</option><option>Altro</option>
+          </select>
+        </div>
+        <div class="field full"><label for="f-msg">Messaggio</label><textarea id="f-msg" name="messaggio" required placeholder="Contesto, obiettivi, tempistiche. Nessun dato riservato in questo primo contatto."></textarea></div>
+        <div class="form-foot">
+          <small>Il messaggio si apre nel tuo programma di posta: questo sito non salva alcun dato. <a href="privacy.html">Informativa privacy</a>.</small>
+          <button class="btn btn-hot" type="submit">Invia richiesta <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#hero" aria-label="Torna all'inizio">
+      <svg aria-hidden="true" style="width:30px;height:30px"><use href="#logo"/></svg>
+      <span><b style="font-size:14px">EVO GEAR</b><small>ENGINEERING</small></span>
+    </a>
+    <div>© <span id="year">2026</span> EVO Gear Engineering · Roma<!-- AGGIUNGERE: ragione sociale e P.IVA --></div>
+    <nav aria-label="Link legali"><a href="privacy.html">Privacy</a><a href="privacy.html#cookie">Cookie</a></nav>
+  </div>
+</footer>
+
+<!-- ================= ASSISTENTE EVA ================= -->
+<button class="eva-btn" id="eva-btn" aria-label="Apri EVA, l'assistente di EVO Gear" aria-expanded="false" aria-controls="eva"><i></i></button>
+<div class="eva" id="eva" role="dialog" aria-label="EVA, assistente virtuale" aria-modal="false">
+  <div class="eva-head">
+    <div><b>EVA</b><small>● EVO VIRTUAL AGENT · ONLINE</small></div>
+    <button class="eva-x" id="eva-x" aria-label="Chiudi">×</button>
+  </div>
+  <div class="eva-body" id="eva-body" aria-live="polite"></div>
+  <div class="chips" id="eva-chips">
+    <button data-q="chi siete">Chi siete?</button>
+    <button data-q="domini">Domini</button>
+    <button data-q="metodo">Metodo</button>
+    <button data-q="lab">R&amp;D Lab</button>
+    <button data-q="contatti">Contatti</button>
+  </div>
+  <form class="eva-in" id="eva-form">
+    <input id="eva-q" placeholder="Chiedi a EVA…" aria-label="Scrivi una domanda" autocomplete="off">
+    <button type="submit" aria-label="Invia">→</button>
+  </form>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  document.body.classList.remove("no-js");
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* email assemblata via JS per limitare lo spam */
+  const MAIL = ["simoneangelini.rsb", "gmail.com"].join("@");
+  $("#mail-link").href = "mailto:" + MAIL;
+  $("#mail-text").textContent = MAIL;
+  $("#year").textContent = new Date().getFullYear();
+
+  /* header + menu mobile */
+  const top = $("#top"), burger = $(".burger");
+  const onScroll = () => top.classList.toggle("scrolled", scrollY > 20);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  burger.addEventListener("click", () => {
+    const open = top.classList.toggle("nav-open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  $$("#menu a").forEach(a => a.addEventListener("click", () => { top.classList.remove("nav-open"); burger.setAttribute("aria-expanded", false); }));
+
+  /* comparsa allo scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  $$(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+
+  /* bordo luminoso che segue il mouse sulle card */
+  $$(".card").forEach(c => c.addEventListener("pointermove", e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }));
+
+  /* orologio Roma + log HUD */
+  const clock = $("#clock");
+  const fmt = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const tick = () => clock.textContent = fmt.format(new Date()) + " ROMA";
+  tick(); setInterval(tick, 1000);
+  const log = $("#log");
+  const lines = ["handshake TLS 1.3 · <b>verificato</b>", "anomaly-detector · <b>0 eventi critici</b>", "model eva-core · <b>inferenza 12ms</b>", "perimetro · <b>integro</b>", "patch-level · <b>aggiornato</b>", "sandbox lab-03 · <b>isolata</b>", "quantum-safe kex · <b>attivo</b>", "audit trail · <b>firmato</b>"];
+  let li = 0;
+  const addLine = () => {
+    const d = document.createElement("div");
+    const t = fmt.format(new Date());
+    d.innerHTML = "[" + t + "] " + lines[li++ % lines.length];
+    log.appendChild(d);
+    while (log.children.length > 5) log.firstChild.remove();
+  };
+  for (let i = 0; i < 4; i++) addLine();
+  if (!reduce) setInterval(addLine, 2200);
+
+  /* circuiti animati nell'hero */
+  const cv = $("#circuit"), ctx = cv.getContext("2d");
+  let W, H, DPR, paths = [], pulses = [], running = true, raf;
+  const G = 34;
+  const build = () => {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    paths = []; pulses = [];
+    const n = Math.round((W * H) / 26000);
+    for (let i = 0; i < n; i++) {
+      let x = Math.round(Math.random() * W / G) * G, y = Math.round(Math.random() * H / G) * G;
+      const pts = [[x, y]];
+      let dir = Math.random() < .5 ? 0 : 1;
+      const segs = 2 + Math.floor(Math.random() * 4);
+      for (let s = 0; s < segs; s++) {
+        const len = G * (1 + Math.floor(Math.random() * 4));
+        if (dir === 0) x += len * (Math.random() < .5 ? 1 : -1); else if (dir === 1) y += len * (Math.random() < .5 ? 1 : -1);
+        else { const d = G * (1 + Math.floor(Math.random() * 2)); x += d; y += d * (Math.random() < .5 ? 1 : -1); }
+        pts.push([x, y]);
+        dir = (dir + 1 + Math.floor(Math.random() * 2)) % 3;
+      }
+      let L = 0; const seg = [];
+      for (let k = 1; k < pts.length; k++) { const l = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); seg.push(l); L += l; }
+      paths.push({ pts, seg, L });
+    }
+  };
+  const colors = ["0,229,255", "0,229,255", "30,107,255", "30,107,255", "255,122,26", "255,45,61"];
+  const at = (p, d) => {
+    for (let k = 0; k < p.seg.length; k++) {
+      if (d <= p.seg[k]) { const t = d / p.seg[k], a = p.pts[k], b = p.pts[k + 1]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+      d -= p.seg[k];
+    }
+    return p.pts[p.pts.length - 1];
+  };
+  const drawStatic = () => {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    for (const p of paths) {
+      ctx.strokeStyle = "rgba(90,150,255,.13)";
+      ctx.beginPath(); ctx.moveTo(...p.pts[0]); for (let k = 1; k < p.pts.length; k++) ctx.lineTo(...p.pts[k]); ctx.stroke();
+      const e = p.pts[p.pts.length - 1];
+      ctx.fillStyle = "rgba(0,229,255,.35)"; ctx.beginPath(); ctx.arc(e[0], e[1], 2.2, 0, 7); ctx.fill();
+      ctx.strokeStyle = "rgba(0,229,255,.25)"; ctx.beginPath(); ctx.arc(p.pts[0][0], p.pts[0][1], 3, 0, 7); ctx.stroke();
+    }
+  };
+  const frame = () => {
+    drawStatic();
+    if (pulses.length < paths.length / 3 && Math.random() < .25) {
+      pulses.push({ p: paths[Math.floor(Math.random() * paths.length)], d: 0, v: 1.2 + Math.random() * 2.2, c: colors[Math.floor(Math.random() * colors.length)] });
+    }
+    pulses = pulses.filter(u => u.d < u.p.L + 60);
+    for (const u of pulses) {
+      u.d += u.v;
+      for (let j = 0; j < 14; j++) {
+        const d = u.d - j * 4; if (d < 0 || d > u.p.L) continue;
+        const [x, y] = at(u.p, d);
+        ctx.fillStyle = `rgba(${u.c},${(1 - j / 14) * .9})`;
+        ctx.beginPath(); ctx.arc(x, y, j ? 1.6 : 2.6, 0, 7); ctx.fill();
+      }
+      if (u.d <= u.p.L) { const [x, y] = at(u.p, u.d); ctx.shadowColor = `rgb(${u.c})`; ctx.shadowBlur = 14; ctx.fillStyle = `rgb(${u.c})`; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0; }
+    }
+    if (running) raf = requestAnimationFrame(frame);
+  };
+  build();
+  if (reduce) drawStatic(); else frame();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (reduce) drawStatic(); }, 200); });
+  new IntersectionObserver(([e]) => {
+    if (reduce) return;
+    running = e.isIntersecting && !document.hidden;
+    cancelAnimationFrame(raf); if (running) frame();
+  }).observe(cv);
+  document.addEventListener("visibilitychange", () => { if (reduce) return; running = !document.hidden; cancelAnimationFrame(raf); if (running) frame(); });
+
+  /* modulo contatti → email */
+  $("#form").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target;
+    const bad = $$("[required]", f).find(i => !i.value.trim() || (i.type === "email" && !/^\S+@\S+\.\S+$/.test(i.value)));
+    if (bad) { bad.focus(); bad.style.borderColor = "var(--red)"; return; }
+    const v = n => f.elements[n].value.trim();
+    const subject = `[EVO] ${v("ambito")} · ${v("organizzazione") || v("nome")}`;
+    const body = `Nome: ${v("nome")}\nOrganizzazione: ${v("organizzazione")}\nEmail: ${v("email")}\nAmbito: ${v("ambito")}\n\n${v("messaggio")}`;
+    location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+  $$("#form [required]").forEach(i => i.addEventListener("input", () => i.style.borderColor = ""));
+
+  /* EVA: assistente con risposte predefinite */
+  const eva = $("#eva"), evaBtn = $("#eva-btn"), body = $("#eva-body");
+  const KB = [
+    { k: ["chi", "siete", "azienda", "evo", "cosa fate", "presenta"], a: "EVO Gear Engineering è un'unità d'élite di ingegneria digitale con base a Roma. Progettiamo, sviluppiamo e proteggiamo sistemi critici: cybersecurity, IA, difesa, finanza e telecomunicazioni." },
+    { k: ["domin", "settor", "servizi", "ambiti"], a: "Operiamo in otto domini: Cybersecurity, AI Innovation, Difesa & Intelligence, App Mobile, Banking & Capital, Cyber-Telco, Betting e Ricerca & Sviluppo. <a href='#domini'>Vai ai domini →</a>" },
+    { k: ["metodo", "processo", "fasi", "come lavor", "requirement", "qa", "rilascio"], a: "Seguiamo l'intero ciclo IT: requirement, presentazione, analisi tecnica, sviluppo, QA, rilascio, post-produzione ed evolutive fino alle versioni 2.0 e 3.0. <a href='#metodo'>Vedi il metodo →</a>" },
+    { k: ["lab", "ricerca", "r&d", "hardware", "innovazione", "tecnolog"], a: "Il nostro R&D Lab lavora su cybersecurity e IA con hardware di ultima generazione e ambienti isolati, valutando le tecnologie appena emerse. <a href='#lab'>Entra nel lab →</a>" },
+    { k: ["cyber", "sicurezza", "pentest", "attacco", "hacker"], a: "In cybersecurity facciamo red teaming, penetration test, threat intelligence, hardening e risposta agli incidenti. Per esigenze specifiche apri un <a href='#contatti'>canale riservato</a>." },
+    { k: ["ia", "ai", "intelligenza", "llm", "agent", "machine"], a: "Portiamo l'IA in produzione: agenti, modelli predittivi e assistenti su dati riservati, con controllo totale su sicurezza e governance. Io stessa sono un piccolo esempio 😉" },
+    { k: ["difesa", "intelligence", "militare", "governo", "pubblica"], a: "Per i progetti in ambito difesa e intelligence operiamo in regime need-to-know. Ne parliamo solo attraverso un <a href='#contatti'>canale riservato</a>." },
+    { k: ["banca", "banking", "finanz", "capital", "dora", "trading"], a: "Per banca e finanza: antifrode, integrazione con i sistemi core, conformità DORA e PSD2, sistemi di trading a bassa latenza." },
+    { k: ["contatt", "email", "mail", "scriv", "parlare", "preventivo", "lavorare"], a: () => `Scrivici a <a href="mailto:${MAIL}">${MAIL}</a> oppure usa il <a href="#contatti">modulo riservato</a>. Rispondiamo entro un giorno lavorativo.` },
+    { k: ["dove", "sede", "roma"], a: "La nostra base operativa è a Roma, ma lavoriamo su progetti in tutta Italia e all'estero." },
+    { k: ["lavora con noi", "carriera", "candid", "assum", "unirmi", "entrare"], a: () => `Cerchiamo talenti fuori dal comune. Manda il tuo profilo a <a href="mailto:${MAIL}?subject=Candidatura">${MAIL}</a> con oggetto "Candidatura".` },
+    { k: ["ciao", "salve", "buongiorno", "hey"], a: "Ciao, sono EVA. Come posso aiutarti?" },
+  ];
+  const say = (html, who = "bot") => {
+    const m = document.createElement("div"); m.className = "msg " + who;
+    if (who === "me") m.textContent = html; else m.innerHTML = html;
+    body.appendChild(m); body.scrollTop = body.scrollHeight;
+    $$("a[href^='#']", m).forEach(a => a.addEventListener("click", () => toggle(false)));
+  };
+  const answer = q => {
+    const s = q.toLowerCase();
+    const has = k => k.length <= 3 ? new RegExp("(^|[^a-zà-ù])" + k + "([^a-zà-ù]|$)").test(s) : s.includes(k);
+    const hit = KB.find(e => e.k.some(has));
+    const a = hit ? (typeof hit.a === "function" ? hit.a() : hit.a) : "Non ho informazioni su questo. Per richieste specifiche il team ti risponde direttamente: <a href='#contatti'>apri un canale riservato</a>.";
+    setTimeout(() => say(a), reduce ? 0 : 420);
+  };
+  let greeted = false;
+  const toggle = open => {
+    eva.classList.toggle("open", open); evaBtn.setAttribute("aria-expanded", open);
+    if (open && !greeted) { greeted = true; say("Sistemi online. Sono <b>EVA</b>, l'assistente virtuale di EVO Gear Engineering. Chiedimi dei nostri domini, del metodo o di come contattarci."); }
+    if (open) $("#eva-q").focus();
+  };
+  evaBtn.addEventListener("click", () => toggle(!eva.classList.contains("open")));
+  $("#eva-x").addEventListener("click", () => toggle(false));
+  addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
+  $$("#eva-chips button").forEach(b => b.addEventListener("click", () => { say(b.textContent, "me"); answer(b.dataset.q); }));
+  $("#eva-form").addEventListener("submit", e => {
+    e.preventDefault(); const i = $("#eva-q"), q = i.value.trim(); if (!q) return;
+    say(q, "me"); answer(q); i.value = "";
+  });
+})();
+</script>
+</body>
+</html>
