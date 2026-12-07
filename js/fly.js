@@ -866,7 +866,7 @@ function frame(now) {
   }
   panels[0].el.classList.toggle('hold', midW.matches && cur < .062);
   { const p = panels[pan], pp = Math.min(1, Math.max(0, (cur - p.a) / (p.b - p.a))); p.el.style.setProperty('--pp', pp.toFixed(3));
-    const g = p.el.querySelector('.g2');
+    const g = p.el.querySelector('.g2, .specs');
     if (g) { // sul telefono le schede scorrono a pagine
       const per = narrow.matches ? (+p.el.dataset.mp || 2) : 99, its = [...g.children], pages = Math.ceil(its.length / per), pg = Math.min(pages - 1, Math.floor(pp * pages));
       if (g.dataset.pg !== pg + '/' + per) { g.dataset.pg = pg + '/' + per; its.forEach((it, i) => it.classList.toggle('pg-off', Math.floor(i / per) !== pg));

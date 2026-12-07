@@ -396,6 +396,7 @@ footer a:hover{color:var(--white)}
 
 /* ===== volo nel Settore 7 ===== */
 .fly{position:relative;background:var(--void)}
+.fly.on{padding:0}
 .fly-stage{position:relative;overflow:hidden}
 .fly.on .fly-stage{position:sticky;top:0;height:100vh;height:100svh}
 #fly{position:absolute;inset:0;width:100%;height:100%;display:none}
@@ -440,7 +441,7 @@ footer a:hover{color:var(--white)}
 .fly.on{height:1500vh}
 .fly.on .chapters{position:absolute;inset:0;pointer-events:none}
 /* pannello in vetro */
-.ch{position:relative;--w:600px;max-width:var(--w);padding:30px 34px 32px;background:linear-gradient(160deg,rgba(6,12,22,.82),rgba(3,6,12,.74));border:1px solid var(--line-2);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)}
+.ch{position:relative;--w:600px;max-width:var(--w);padding:30px 34px 32px;background:linear-gradient(160deg,rgba(6,12,22,.6),rgba(3,6,12,.46));border:1px solid var(--line-2);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)}
 .ch.wide{--w:880px}
 .ch::before,.ch::after{content:"";position:absolute;width:16px;height:16px;border:solid var(--cyan);pointer-events:none}
 .ch::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
@@ -454,10 +455,12 @@ footer a:hover{color:var(--white)}
 .ch p{margin:0 0 12px;color:#C3CFDF;font-size:15px;line-height:1.55}
 .ch .manifesto{font-size:clamp(20px,1.8vw,26px);line-height:1.3;color:#8C9BB2;margin-bottom:16px}
 .ch .btn{margin-top:18px}
+.ch-top>p:last-child{margin-bottom:0}.ch-bot>:first-child{margin-top:16px}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em}
 .facts span{display:block;color:var(--dim);margin-bottom:4px}.facts b{font-weight:500}.facts .ok{color:var(--fluo)}
 .g2{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.g2>li{position:relative;padding:16px 18px;border:1px solid var(--line);background:rgba(2,4,8,.5)}
+.g2>li{position:relative;padding:16px 18px;border:1px solid var(--line);background:rgba(2,4,8,.28)}
+.ch p,.ch h2,.ch h3,.ch dd{text-shadow:0 1px 10px rgba(0,0,0,.85)}
 .g2 h3{font-size:17px;letter-spacing:-.015em;margin:8px 0 6px}
 .g2 p{font-size:13.5px;line-height:1.5;color:var(--muted);margin:0}
 .g2 .mono{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--cyan)}
@@ -500,27 +503,43 @@ footer a:hover{color:var(--white)}
   .hud-frame{inset:12px}
   .hud-tl span:nth-child(2),.hud-tl span:nth-child(3),.hud-tr span:first-child,.hud-tr span:last-child{display:none}
   .hud-tr .big{font-size:16px}
-  .fly.on .ch,.fly.on .ch.r{left:10px;right:10px;width:auto;bottom:10px;transform:translateY(30px)}
+  .fly.on{height:1900vh}
+  .fly.on .ch,.fly.on .ch.r{left:8px;right:8px;top:108px;bottom:68px;width:auto;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transform:none;filter:none;pointer-events:none!important}
   .fly.on .ch.act{transform:none}
-  .ch{padding:20px 18px 20px}
-  .ch h2{font-size:22px;margin:10px 0}
-  .ch p{font-size:13.5px;margin-bottom:8px}
-  .ch .manifesto{font-size:18px}
-  .g2{grid-template-columns:1fr;gap:8px;margin-top:10px}
-  .g2>li{padding:11px 13px}
+  .fly.on .ch::before,.fly.on .ch::after{display:none}
+  .fly.on .ch-top,.fly.on .ch-bot{position:relative;background:linear-gradient(160deg,rgba(4,10,18,.46),rgba(2,5,10,.3));border:1px solid rgba(110,160,255,.16);backdrop-filter:blur(7px) saturate(1.2);-webkit-backdrop-filter:blur(7px) saturate(1.2);padding:12px 14px;transition:transform .7s var(--ease);pointer-events:auto}
+  .fly.on .ch-top{border-top-color:transparent;transform:translateY(-26px)}
+  .fly.on .ch-bot{transform:translateY(26px);max-height:54%;overflow:hidden}
+  .fly.on .ch.act .ch-top,.fly.on .ch.act .ch-bot{transform:none}
+  .fly.on .ch-top::before,.fly.on .ch-bot::after{content:"";position:absolute;width:12px;height:12px;border:solid var(--cyan)}
+  .fly.on .ch-top::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+  .fly.on .ch-bot::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+  .fly.on .ch.act.hold .ch-top,.fly.on .ch.act.hold .ch-bot{pointer-events:none}
+  .ch-h .meta{display:none}
+  .ch h2{font-size:20px;margin:7px 0 6px}
+  .ch-top p{font-size:12.5px;line-height:1.45}
+  .ch-bot>:first-child{margin-top:0}
+  .ch p{font-size:13px;margin-bottom:6px}
+  .ch .manifesto{font-size:16px;margin-bottom:8px}
+  .g2{grid-template-columns:1fr;gap:8px;margin-top:0}
+  .g2>li{padding:10px 12px;background:rgba(2,4,8,.2)}
   .g2 h3{font-size:15px;margin:5px 0 4px}
   .g2 p{font-size:12.5px}
+  .g2-pg{margin-top:6px}
   .dm .tags{display:none}.dm-i,.dm-i svg{width:22px;height:22px}
-  .ms dl div{grid-template-columns:70px 1fr;padding:5px 0}.ms dd{font-size:12px}
-  .ch .specs li{padding:9px 0}.ch .specs b{font-size:15px}.ch .specs span{font-size:12.5px}
+  .ms dl div{grid-template-columns:70px 1fr;padding:4px 0}.ms dd{font-size:12px}
+  .ch .specs{margin:0}.ch .specs li{padding:7px 0}.ch .specs b{font-size:14.5px}.ch .specs span{font-size:12.5px}
+  .ch .btn{margin-top:10px}
+  .eva-btn{width:52px;height:52px;right:12px;bottom:10px}
+  .fly.on .scan{background:linear-gradient(160deg,rgba(4,14,20,.46),rgba(2,6,10,.32))}
   .facts{gap:16px;margin-top:10px}
-  .fly.on .g2>li.pg-off{display:none}
+  .fly.on .g2>li.pg-off,.fly.on .specs>li.pg-off{display:none}
   .fly.on #dossier .facts{display:none}
   .g2-pg{display:block!important}
 }
 /* scansione del visitatore */
 .scan{display:none}
-.fly.on .scan{display:block;position:absolute;z-index:6;right:clamp(24px,10vw,160px);bottom:clamp(24px,5vh,56px);width:390px;padding:18px 20px 16px;background:linear-gradient(160deg,rgba(4,14,20,.82),rgba(2,6,10,.76));border:1px solid rgba(0,229,255,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-family:var(--mono);font-size:11px;letter-spacing:.06em;opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none;box-shadow:0 0 0 1px rgba(0,229,255,.05),0 24px 60px rgba(0,0,0,.5)}
+.fly.on .scan{display:block;position:absolute;z-index:6;right:clamp(24px,10vw,160px);bottom:clamp(24px,5vh,56px);width:390px;padding:18px 20px 16px;background:linear-gradient(160deg,rgba(4,14,20,.58),rgba(2,6,10,.46));border:1px solid rgba(0,229,255,.3);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);text-shadow:0 1px 8px rgba(0,0,0,.9);font-family:var(--mono);font-size:11px;letter-spacing:.06em;opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none;box-shadow:0 0 0 1px rgba(0,229,255,.05),0 24px 60px rgba(0,0,0,.5)}
 .fly.on .scan.show{opacity:1;transform:none}
 .scan::before{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(rgba(0,229,255,.16),transparent);animation:scanline 2.4s linear infinite;pointer-events:none}
 @keyframes scanline{from{transform:translateY(0)}to{transform:translateY(420px);opacity:0}}
@@ -545,7 +564,7 @@ footer a:hover{color:var(--white)}
 .scan small{display:block;margin-top:8px;color:var(--dim);font-size:9.5px;letter-spacing:.04em}
 @media (max-width:1180px) and (min-width:821px){.fly.on .scan{right:28px;width:360px}#scan-list div{grid-template-columns:96px 1fr;padding:3px 0}}
 @media (max-width:820px){
-  .fly.on .scan{left:10px;right:10px;width:auto;top:auto;bottom:10px;padding:11px 12px 10px;font-size:10px}
+  .fly.on .scan{left:8px;right:8px;width:auto;top:auto;bottom:68px;padding:11px 12px 10px;font-size:10px}
   #scan-list{grid-template-columns:1fr 1fr;column-gap:12px}
   #scan-list div{grid-template-columns:1fr;gap:0;padding:2px 0}
   #scan-list dt{font-size:8px}
@@ -697,66 +716,102 @@ footer a:hover{color:var(--white)}
       </div>
       <div class="chapters">
         <article class="ch " id="dossier" data-a="0" data-b="0.165">
+          <div class="ch-top">
           <div class="ch-h"><span class="k">01 · Accesso · Chi siamo</span><span class="meta">FASCICOLO EVO-000 · <b class="red">RISERVATO</b></span></div>
           <h2>Dove gli altri si fermano, <span class="grad-hot">inizia la missione.</span></h2>
+          </div>
+          <div class="ch-bot">
           <p class="manifesto it">Quando un progetto è <em>troppo complesso</em>, <em>troppo riservato</em> o <em>troppo urgente</em>, le altre aziende dicono <span class="rd">di no.</span> Noi apriamo un <span class="rd">fascicolo,</span> formiamo la squadra e <span class="grad-hot">portiamo a termine la missione.</span></p>
           <p class="it">EVO Gear Engineering è un gruppo ristretto di ingegneri, analisti e ricercatori selezionati. Lavoriamo su pochi progetti, seri, strutturati ed esclusivi, con l'hardware più avanzato e le tecnologie appena emerse.</p>
           <div class="facts it"><div><span>BASE</span><b>ROMA</b></div><div><span>STATO</span><b class="ok">● OPERATIVA</b></div><div><span>ACCESSO</span><b class="red">NEED-TO-KNOW</b></div></div>
+          </div>
           <i class="ch-p" aria-hidden="true"></i>
         </article>
-        <article class="ch wide" id="domini" data-a="0.165" data-b="0.23">
+        <article class="ch wide" id="domini" data-a="0.165" data-b="0.23" data-mp="1">
+          <div class="ch-top">
           <div class="ch-h"><span class="k">02 · Corridoio · Domini operativi</span><span class="meta">1–4 DI 8</span></div>
           <h2>Otto teatri operativi. <span class="grad-cool">Un solo standard.</span></h2>
           <p class="it">Operiamo dove la tecnologia incontra la sicurezza nazionale, il capitale e le infrastrutture critiche. Ogni dominio ha un team dedicato con accesso riservato.</p>
+          </div>
+          <div class="ch-bot">
           <ul class="g2"><li class="it dm "><div class="dm-h"><span class="dm-i"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2"><circle class="ring" cx="28" cy="28" r="26"/><path d="M28 13l12 4.5v9c0 7-5 12.7-12 14-7-1.3-12-7-12-14v-9z"/><path d="M23 28l3.5 3.5L33.5 24" stroke-width="1.6"/></svg></span><span class="mono">D-01 · CYBER</span></div><h3>Cybersecurity</h3><p>Sicurezza offensiva e difensiva: red teaming, penetration test, threat intelligence, hardening e risposta agli incidenti su infrastrutture critiche.</p><div class="tags"><span>RED TEAM</span><span>SOC</span><span>THREAT INTEL</span></div></li><li class="it dm "><div class="dm-h"><span class="dm-i"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2"><circle class="ring" cx="28" cy="28" r="26"/><rect x="18" y="18" width="20" height="20"/><path d="M23 13v5M28 13v5M33 13v5M23 38v5M28 38v5M33 38v5M13 23h5M13 28h5M13 33h5M38 23h5M38 28h5M38 33h5"/><circle cx="28" cy="28" r="3.5" stroke-width="1.6"/></svg></span><span class="mono">D-02 · AI</span></div><h3>AI Innovation</h3><p>Modelli, agenti e pipeline di machine learning in produzione: analisi predittiva, decisioni automatizzate, assistenti IA su dati che non possono lasciare il perimetro.</p><div class="tags"><span>LLM</span><span>AGENTI</span><span>AIR-GAPPED</span></div></li><li class="it dm hot"><div class="dm-h"><span class="dm-i"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2"><circle class="ring" cx="28" cy="28" r="26"/><circle cx="28" cy="28" r="13"/><circle cx="28" cy="28" r="6"/><path d="M28 9v8M28 39v8M9 28h8M39 28h8"/><circle cx="28" cy="28" r="1.6" fill="currentColor"/></svg></span><span class="mono">D-03 · ■ RISERVATO</span></div><h3>Difesa &amp; Intelligence</h3><p>Fusione di dati multi-sorgente, situational awareness e supporto alle decisioni in contesti ad alta sensibilità. Dettagli disponibili solo in briefing.</p><div class="tags"><span>C4ISR</span><span>OSINT</span><span>DATA FUSION</span></div></li><li class="it dm "><div class="dm-h"><span class="dm-i"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2"><circle class="ring" cx="28" cy="28" r="26"/><rect x="19" y="12" width="18" height="32" rx="2"/><path d="M26 40h4"/><path d="M24 24l3 3 5-6" stroke-width="1.6"/></svg></span><span class="mono">D-04 · MOBILE</span></div><h3>App Mobile</h3><p>App native e cross-platform sicure per progettazione: autenticazione forte, cifratura end-to-end, distribuzione enterprise e resistenza al reverse engineering.</p><div class="tags"><span>iOS</span><span>ANDROID</span><span>SECURE BY DESIGN</span></div></li></ul>
+          </div>
           <i class="ch-p" aria-hidden="true"></i>
         </article>
-        <article class="ch wide" data-a="0.23" data-b="0.3">
+        <article class="ch wide" data-a="0.23" data-b="0.3" data-mp="1">
+          <div class="ch-top">
           <div class="ch-h"><span class="k">02 · Corridoio · Domini operativi</span><span class="meta">5–8 DI 8</span></div>
           <h2>Capitale, reti, piattaforme, <span class="grad-cool">ricerca.</span></h2>
+          </div>
+          <div class="ch-bot">
           <ul class="g2"><li class="it dm org"><div class="dm-h"><span class="dm-i"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2"><circle class="ring" cx="28" cy="28" r="26"/><path d="M15 24l13-9 13 9M18 24v14M24 24v14M32 24v14M38 24v14M14 41h28"/></svg></span><span class="mono">D-05 · FINANCE</span></div><h3>Banking &amp; Capital</h3><p>Piattaforme per istituti finanziari: integrazione con i sistemi core, antifrode in tempo reale, conformità DORA e PSD2, trading a bassa latenza.</p><div class="tags"><span>ANTIFRODE</span><span>DORA</span><span>LOW LATENCY</span></div></li><li class="it dm "><div class="dm-h"><span class="dm-i"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2"><circle class="ring" cx="28" cy="28" r="26"/><path d="M28 30v14M23 44h10"/><circle cx="28" cy="27" r="2.5"/><path d="M22 21a8.5 8.5 0 000 12M34 21a8.5 8.5 0 010 12M18 17a14 14 0 000 20M38 17a14 14 0 010 20"/></svg></span><span class="mono">D-06 · TELCO</span></div><h3>Cyber-Telco</h3><p>Ingegneria e protezione delle reti di telecomunicazione: 5G, core network, analisi del traffico e difesa delle infrastrutture di comunicazione.</p><div class="tags"><span>5G</span><span>CORE NETWORK</span><span>SIGINT-READY</span></div></li><li class="it dm org"><div class="dm-h"><span class="dm-i"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2"><circle class="ring" cx="28" cy="28" r="26"/><path d="M14 36l8-9 6 4 7-10 7 7"/><path d="M14 41h28"/><circle cx="35" cy="21" r="1.6" fill="currentColor"/></svg></span><span class="mono">D-07 · GAMING</span></div><h3>Betting</h3><p>Piattaforme ad altissimo traffico: motori quote in tempo reale, rilevamento frodi, integrità dei dati e conformità ai requisiti ADM.</p><div class="tags"><span>REAL-TIME</span><span>RISK ENGINE</span><span>ADM</span></div></li><li class="it dm "><div class="dm-h"><span class="dm-i"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2"><circle class="ring" cx="28" cy="28" r="26"/><path d="M24 13h8M25 13v11l-8 15a2 2 0 001.8 3h18.4a2 2 0 001.8-3L31 24V13"/><path d="M20 34h16"/><circle cx="26" cy="38" r="1.2" fill="currentColor"/><circle cx="31" cy="37" r="1" fill="currentColor"/></svg></span><span class="mono">D-08 · LAB</span></div><h3>Ricerca &amp; Sviluppo</h3><p>Il nostro laboratorio: cybersecurity e IA di nuova generazione, prototipi e proof of concept sulle tecnologie appena emerse, prima che diventino standard.</p><div class="tags"><span>PoC</span><span>POST-QUANTUM</span><span>EDGE AI</span></div></li></ul>
+          </div>
           <i class="ch-p" aria-hidden="true"></i>
         </article>
         <article class="ch r" id="metodo" data-a="0.3" data-b="0.385">
+          <div class="ch-top">
           <div class="ch-h"><span class="k">03 · Sala server · Protocollo operativo</span><span class="meta">FASI 1–4 DI 8</span></div>
           <h2>Dal requisito <span class="grad-hot">alla versione 3.0.</span></h2>
           <p class="it">Gestiamo l'intero processo digitale IT, senza passaggi di mano. Un solo responsabile, dalla prima riga di requisito all'ultima evolutiva.</p>
+          </div>
+          <div class="ch-bot">
           <ol class="g2 steps"><li class="it fs"><span class="mono">FASE 01</span><h3>Requirement</h3><p>Definiamo obiettivi, vincoli, rischi e criteri di successo insieme ai vostri stakeholder.</p></li><li class="it fs"><span class="mono">FASE 02</span><h3>Presentazione progetto</h3><p>Architettura, tempi e piano di rilascio presentati in modo chiaro e verificabile.</p></li><li class="it fs"><span class="mono">FASE 03</span><h3>Analisi tecnica</h3><p>Specifiche, modelli dei dati, threat model e scelte tecnologiche documentate.</p></li><li class="it fs"><span class="mono">FASE 04</span><h3>Sviluppo</h3><p>Cicli brevi, codice revisionato, sicurezza integrata fin dalla prima riga.</p></li></ol>
+          </div>
           <i class="ch-p" aria-hidden="true"></i>
         </article>
         <article class="ch r" data-a="0.385" data-b="0.47">
+          <div class="ch-top">
           <div class="ch-h"><span class="k">03 · Sala server · Protocollo operativo</span><span class="meta">FASI 5–8 DI 8</span></div>
           <h2>Rilascio, presidio, <span class="grad-hot">evoluzione.</span></h2>
+          </div>
+          <div class="ch-bot">
           <ol class="g2 steps" start="5"><li class="it fs"><span class="mono">FASE 05</span><h3>Quality Assurance</h3><p>Test automatici, prove di carico e security testing prima di ogni rilascio.</p></li><li class="it fs"><span class="mono">FASE 06</span><h3>Rilascio</h3><p>Messa in produzione controllata, con monitoraggio e piano di rientro.</p></li><li class="it fs"><span class="mono">FASE 07</span><h3>Post-produzione</h3><p>Presidio, manutenzione e risposta rapida in caso di anomalie.</p></li><li class="it fs"><span class="mono">FASE 08</span><h3>Evolutive</h3><p>Il progetto cresce con voi: nuove funzioni e nuove major release, fino alla <b class="v">v2.0</b> e alla <b class="v">v3.0</b>.</p></li></ol>
+          </div>
           <i class="ch-p" aria-hidden="true"></i>
         </article>
         <article class="ch wide" id="missioni" data-a="0.47" data-b="0.585" data-mp="1">
+          <div class="ch-top">
           <div class="ch-h"><span class="k">04 · War room · Profili di missione</span><span class="meta">α–β DI 4</span></div>
           <h2>Le missioni che <span class="grad-hot">gli altri rifiutano.</span></h2>
           <p class="it">Questo è il tipo di incarico per cui veniamo chiamati. Gli scenari sono rappresentativi: i dettagli delle missioni reali restano coperti da riservatezza.</p>
+          </div>
+          <div class="ch-bot">
           <ul class="g2"><li class="it ms"><div class="ms-h"><span class="mono">MSN-α / 01 · RISPOSTA</span><span class="stamp-s">CLASSIFICATO</span></div><h3>Sistema critico compromesso. Nessuno sa da dove sono entrati.</h3><dl><div><dt>OBIETTIVO</dt><dd>Contenere l'attacco, ricostruire la catena di intrusione, ripristinare l'operatività.</dd></div><div><dt>VINCOLI</dt><dd>Servizio attivo 24/7, nessun fermo ammesso. Cliente: <span class="rdx">██████████</span></dd></div><div><dt>APPROCCIO</dt><dd>Forensics, threat hunting, hardening progressivo a sistema acceso.</dd></div></dl><div class="ms-ok"><span>ESITO</span><b>MISSIONE COMPIUTA</b></div></li><li class="it ms"><div class="ms-h"><span class="mono">MSN-β / 02 · IA RISERVATA</span><span class="stamp-s">CLASSIFICATO</span></div><h3>Un'IA potente su dati che non possono uscire dal perimetro.</h3><dl><div><dt>OBIETTIVO</dt><dd>Assistente IA per analisti, con risposte verificabili e tracciate.</dd></div><div><dt>VINCOLI</dt><dd>Ambiente isolato, nessun servizio cloud esterno, audit completo.</dd></div><div><dt>APPROCCIO</dt><dd>Modelli on-premise, recupero documentale controllato, valutazione continua.</dd></div></dl><div class="ms-ok"><span>ESITO</span><b>MISSIONE COMPIUTA</b></div></li></ul>
+          </div>
           <i class="ch-p" aria-hidden="true"></i>
         </article>
         <article class="ch wide" data-a="0.585" data-b="0.7" data-mp="1">
+          <div class="ch-top">
           <div class="ch-h"><span class="k">04 · War room · Profili di missione</span><span class="meta">γ–δ DI 4</span></div>
           <h2>Recupero e scala, <span class="grad-hot">sotto pressione.</span></h2>
+          </div>
+          <div class="ch-bot">
           <ul class="g2"><li class="it ms"><div class="ms-h"><span class="mono">MSN-γ / 03 · RECUPERO</span><span class="stamp-s">CLASSIFICATO</span></div><h3>Un progetto fermo da mesi, abbandonato da chi c'era prima.</h3><dl><div><dt>OBIETTIVO</dt><dd>Riprendere il controllo del codice e portarlo in produzione.</dd></div><div><dt>VINCOLI</dt><dd>Documentazione assente, scadenza già superata, budget fisso.</dd></div><div><dt>APPROCCIO</dt><dd>Analisi a ritroso, messa in sicurezza, rilascio a fasi controllate.</dd></div></dl><div class="ms-ok"><span>ESITO</span><b>MISSIONE COMPIUTA</b></div></li><li class="it ms"><div class="ms-h"><span class="mono">MSN-δ / 04 · SCALA</span><span class="stamp-s">CLASSIFICATO</span></div><h3>Milioni di transazioni, zero margine d'errore.</h3><dl><div><dt>OBIETTIVO</dt><dd>Piattaforma in tempo reale con antifrode integrato.</dd></div><div><dt>VINCOLI</dt><dd>Picchi di traffico imprevedibili, normative stringenti, latenza minima.</dd></div><div><dt>APPROCCIO</dt><dd>Architettura distribuita, test di carico estremi, monitoraggio continuo.</dd></div></dl><div class="ms-ok"><span>ESITO</span><b>MISSIONE COMPIUTA</b></div></li></ul>
           <p class="disc it">// Scenari rappresentativi delle tipologie di incarico. Nessun riferimento a clienti specifici.</p>
+          </div>
           <i class="ch-p" aria-hidden="true"></i>
         </article>
         <article class="ch r" id="lab" data-a="0.7" data-b="0.86">
+          <div class="ch-top">
           <div class="ch-h"><span class="k">05 · Lab IA · R&amp;D</span><span class="meta">REPARTO RICERCA</span></div>
           <h2>Dove nasce la <span class="grad-cool">prossima tecnologia.</span></h2>
           <p class="it">Il nostro reparto di ricerca e sviluppo lavora soprattutto su cybersecurity e intelligenza artificiale. Ciò che oggi è sperimentale, domani è operativo nelle vostre missioni.</p>
+          </div>
+          <div class="ch-bot">
           <ul class="specs"><li class="it"><span class="k">[01]</span><div><b>Hardware di ultima generazione</b><span>Potenza di calcolo dedicata ad addestramento, inferenza e simulazione.</span></div></li><li class="it"><span class="k">[02]</span><div><b>Ambienti isolati</b><span>Laboratori separati per analisi di malware, red teaming e test distruttivi.</span></div></li><li class="it"><span class="k">[03]</span><div><b>Tecnologie appena emerse</b><span>Agenti IA autonomi, crittografia post-quantum, edge AI: le padroneggiamo prima che diventino standard.</span></div></li></ul>
+          </div>
           <i class="ch-p" aria-hidden="true"></i>
         </article>
         <article class="ch wide" id="unita" data-a="0.86" data-b="1.01">
+          <div class="ch-top">
           <div class="ch-h"><span class="k">06 · Core · L'unità</span><span class="meta">REGOLE D'INGAGGIO</span></div>
           <h2>Non un'agenzia. <span class="grad-hot">Un'unità.</span></h2>
           <p class="it">Giovani ingegneri e specialisti selezionati, abituati a entrare in contesti complessi, risolvere il problema e lasciare sistemi migliori di come li hanno trovati. Pochi incarichi, scelti con cura, portati fino in fondo.</p>
+          </div>
+          <div class="ch-bot">
           <ol class="g2 rules"><li class="it"><span class="mono">REGOLA 01</span><h3>Need-to-know</h3><p>NDA di default, accessi ridotti al minimo. Ciò che vediamo resta nel perimetro.</p></li><li class="it"><span class="mono">REGOLA 02</span><h3>Nessuna missione impossibile</h3><p>Solo requisiti ancora da chiarire. Se è risolvibile, lo risolviamo.</p></li><li class="it"><span class="mono">REGOLA 03</span><h3>Tecnologia di frontiera</h3><p>Hardware e strumenti di ultima generazione, sempre. Mai la soluzione di ieri.</p></li><li class="it"><span class="mono">REGOLA 04</span><h3>Un solo responsabile</h3><p>Dal briefing alla versione 3.0, la stessa squadra risponde di tutto.</p></li></ol>
           <a class="btn btn-hot it" href="#contatti">Richiedi un briefing <span class="ar">→</span></a>
+          </div>
           <i class="ch-p" aria-hidden="true"></i>
         </article>
       </div>
