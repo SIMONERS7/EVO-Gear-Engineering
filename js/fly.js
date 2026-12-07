@@ -599,6 +599,17 @@ composer.addPass(fx);
 const $ = s => stage.querySelector(s);
 const hud = { tc: $('#hud-tc'), sec: $('#hud-sec'), lvl: $('#hud-lvl'), dep: $('#hud-dep'), xyz: $('#hud-xyz'), spd: $('#hud-spd'), bar: $('#hud-bar i'), dot: $('#hud-dot'), fov: $('#hud-fov'), pct: $('#hud-pct'), res: $('#hud-res') };
 const chapters = [...stage.querySelectorAll('.ch')];
+const panels = []; { let nav = ''; chapters.forEach(el => { if (el.id) nav = el.id; panels.push({ el, a: +el.dataset.a, b: +el.dataset.b, nav }); }); }
+const navLinks = [...document.querySelectorAll('.menu a[href^="#"]')];
+const byId = new Map(panels.filter(p => p.el.id).map(p => [p.el.id, p]));
+const goTo = (p, smooth = true) => { const top = sec.getBoundingClientRect().top + scrollY + (p.a + (p.b - p.a) * .4) * (sec.offsetHeight - innerHeight); scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' }); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const p = byId.get(a.getAttribute('href').slice(1)); if (!p) return;
+  e.preventDefault(); goTo(p); history.replaceState(null, '', '#' + p.el.id);
+}, true);
+if (byId.has(location.hash.slice(1))) setTimeout(() => goTo(byId.get(location.hash.slice(1)), false), 60);
+let pan = -1; const narrow = matchMedia('(max-width: 820px)');
 const ticks = [...stage.querySelectorAll('.hud-steps li')];
 const BOUNDS = [0, .13, .3, .47, .7, .86, 1.01];
 const NAMES = ['ACCESSO', 'CORRIDOIO', 'SALA SERVER', 'WAR ROOM', 'LAB IA', 'CORE'];
@@ -677,11 +688,25 @@ function frame(now) {
   if (c !== chap) {
     if (chap !== -1) glitch = 1;
     chap = c;
-    chapters.forEach((el, i) => el.classList.toggle('act', i === c));
     ticks.forEach((el, i) => { el.classList.toggle('act', i === c); el.classList.toggle('done', i < c); });
     hud.sec.textContent = NAMES[c]; scramble(hud.sec); hud.lvl.textContent = `${c + 1}/6`;
-    const h = chapters[c].querySelector('h3'); if (h) scramble(h);
   }
+  let pi = panels.findIndex(p => cur >= p.a && cur < p.b); if (pi < 0) pi = cur < .5 ? 0 : panels.length - 1;
+  if (pi !== pan) {
+    if (pan !== -1) glitch = Math.max(glitch, .45);
+    pan = pi; const el = panels[pi].el;
+    panels.forEach((p, i) => p.el.classList.toggle('act', i === pi));
+    scramble(el.querySelector('.ch-h .k'));
+    el.querySelectorAll('.rd:not(.in)').forEach((r, k) => setTimeout(() => r.classList.add('in'), 700 + k * 450));
+  }
+  { const p = panels[pan], pp = Math.min(1, Math.max(0, (cur - p.a) / (p.b - p.a))); p.el.style.setProperty('--pp', pp.toFixed(3));
+    const g = p.el.querySelector('.g2');
+    if (g) { // sul telefono le schede scorrono a pagine
+      const per = narrow.matches ? (+p.el.dataset.mp || 2) : 99, its = [...g.children], pages = Math.ceil(its.length / per), pg = Math.min(pages - 1, Math.floor(pp * pages));
+      if (g.dataset.pg !== pg + '/' + per) { g.dataset.pg = pg + '/' + per; its.forEach((it, i) => it.classList.toggle('pg-off', Math.floor(i / per) !== pg));
+        let lab = p.el.querySelector('.g2-pg'); if (!lab) { lab = document.createElement('div'); lab.className = 'g2-pg'; g.after(lab); } lab.textContent = pages > 1 ? `▸ ${pg + 1} / ${pages} · continua a scorrere` : ''; } }
+    const r = sec.getBoundingClientRect(); const inside = r.top <= 1 && r.bottom >= innerHeight - 1;
+    navLinks.forEach(l => { const on = inside && l.getAttribute('href') === '#' + p.nav; if (l.classList.contains('act') !== on) l.classList.toggle('act', on); }); }
   fogTarget.copy(FOG[c]); scene.fog.color.lerp(fogTarget, 1 - Math.exp(-dt * 2)); renderer.setClearColor(scene.fog.color);
   tintTarget.copy(TINT[c]); fx.uniforms.uTint.value.lerp(tintTarget, 1 - Math.exp(-dt * 2));
   glitch *= Math.exp(-dt * 3.5);
