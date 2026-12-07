@@ -369,8 +369,8 @@ footer a{text-decoration:none;color:var(--muted);transition:color .3s}
 footer a:hover{color:var(--white)}
 
 /* ===== EVA ===== */
-.eva-btn{position:fixed;right:20px;bottom:20px;z-index:85;width:68px;height:68px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer}
-.eva-btn canvas{width:68px;height:68px}
+.eva-btn{position:fixed;right:20px;bottom:20px;z-index:85;width:68px;height:68px;aspect-ratio:1/1;display:block;line-height:0;border-radius:50%;border:0;padding:0;background:none;cursor:pointer}
+.eva-btn canvas{display:block;width:100%;height:100%;aspect-ratio:1/1;flex:none}
 .eva-btn .lbl{position:absolute;right:78px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--cyan);white-space:nowrap;background:rgba(3,4,6,.85);border:1px solid rgba(0,229,255,.3);padding:7px 10px;opacity:0;transition:opacity .3s;pointer-events:none}
 .eva-btn:hover .lbl{opacity:1}
 .eva{position:fixed;right:20px;bottom:100px;z-index:85;width:min(400px,calc(100vw - 40px));max-height:min(580px,calc(100vh - 140px));display:flex;flex-direction:column;border:1px solid rgba(0,229,255,.32);background:rgba(4,7,12,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 40px 100px -20px #000,0 0 80px -30px rgba(0,229,255,.45);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
