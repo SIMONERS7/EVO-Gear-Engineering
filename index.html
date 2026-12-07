@@ -20,6 +20,8 @@
 <meta property="og:image" content="https://simoners7.github.io/EVO-Gear-Engineering/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://simoners7.github.io/EVO-Gear-Engineering/"><meta property="og:url" content="https://simoners7.github.io/EVO-Gear-Engineering/">
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
+<link rel="modulepreload" href="js/three.module.min.js">
 <style>
 @font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
@@ -391,6 +393,74 @@ footer a:hover{color:var(--white)}
 .eva-in input:focus{outline:none;border-color:var(--cyan)}
 .eva-in button{min-width:48px;border:0;background:var(--cool);color:var(--void);font-weight:800;cursor:pointer;font-size:18px}
 
+
+/* ===== volo nel Settore 7 ===== */
+.fly{position:relative;background:var(--void)}
+.fly.on{height:820vh}
+.fly-stage{position:relative;overflow:hidden}
+.fly.on .fly-stage{position:sticky;top:0;height:100vh;height:100svh}
+#fly{position:absolute;inset:0;width:100%;height:100%;display:none}
+.fly.on #fly{display:block}
+.hud-x{display:none}
+.fly.on .hud-x{display:block}
+.fly-intro{padding:120px 0 40px}
+.fly.on .fly-intro{display:none}
+.hud-frame{position:absolute;inset:22px;pointer-events:none;z-index:3}
+.hud-frame i{position:absolute;width:34px;height:34px;border-color:rgba(0,229,255,.7);border-style:solid}
+.hud-frame i:nth-child(1){top:0;left:0;border-width:1px 0 0 1px}
+.hud-frame i:nth-child(2){top:0;right:0;border-width:1px 1px 0 0}
+.hud-frame i:nth-child(3){bottom:0;left:0;border-width:0 0 1px 1px}
+.hud-frame i:nth-child(4){bottom:0;right:0;border-width:0 1px 1px 0}
+.hud-cross{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;pointer-events:none;z-index:3;opacity:.55}
+.hud-cross::before,.hud-cross::after{content:"";position:absolute;background:rgba(0,229,255,.8)}
+.hud-cross::before{left:50%;top:0;bottom:0;width:1px;-webkit-mask:linear-gradient(transparent 0 38%,#000 38% 44%,transparent 44% 56%,#000 56% 62%,transparent 62%);mask:linear-gradient(transparent 0 38%,#000 38% 44%,transparent 44% 56%,#000 56% 62%,transparent 62%)}
+.hud-cross::after{top:50%;left:0;right:0;height:1px;-webkit-mask:linear-gradient(90deg,transparent 0 38%,#000 38% 44%,transparent 44% 56%,#000 56% 62%,transparent 62%);mask:linear-gradient(90deg,transparent 0 38%,#000 38% 44%,transparent 44% 56%,#000 56% 62%,transparent 62%)}
+.hud-cross b{position:absolute;inset:26px;border:1px solid rgba(0,229,255,.5);border-radius:50%}
+.hud{position:absolute;z-index:4;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;pointer-events:none;text-shadow:0 0 8px rgba(0,0,0,.8)}
+.hud b{font-weight:500;color:var(--white)}
+.hud .rec{color:var(--red)}
+.hud .rec::before{content:"● ";animation:blink 1s steps(1) infinite}
+.hud-tl{top:96px;left:44px;display:grid;gap:6px}
+.hud-tr{top:96px;right:44px;display:grid;gap:6px;text-align:right}
+.hud-tr .big{font-family:var(--display);font-size:22px;letter-spacing:.04em;color:var(--cyan);text-transform:none}
+.hud-bl{left:44px;bottom:44px;display:grid;gap:5px}
+.hud-steps{position:absolute;z-index:4;left:44px;top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0 0 0 18px;display:grid;gap:22px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--dim);pointer-events:none}
+.hud-steps::before{content:"";position:absolute;left:3px;top:4px;bottom:4px;width:1px;background:var(--line-2)}
+#hud-bar{position:absolute;left:3px;top:4px;bottom:4px;width:1px}
+#hud-bar i{position:absolute;inset:0;background:linear-gradient(var(--cyan),var(--orange));box-shadow:0 0 10px var(--cyan);transform-origin:top;transform:scaleY(0)}
+.hud-steps li{position:relative;transition:color .4s}
+.hud-steps li::before{content:"";position:absolute;left:-19px;top:3px;width:7px;height:7px;border:1px solid var(--line-3);background:var(--void);transform:rotate(45deg);transition:all .4s}
+.hud-steps li.done{color:var(--muted)}
+.hud-steps li.done::before{background:var(--blue);border-color:var(--blue)}
+.hud-steps li.act{color:var(--white)}
+.hud-steps li.act::before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.hud-map{position:absolute;z-index:4;right:44px;top:200px;width:84px;height:166px;border:1px solid var(--line-2);background:rgba(2,3,5,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);pointer-events:none}
+.hud-map svg{width:100%;height:100%}
+.hud-map small{position:absolute;top:-16px;left:0;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--dim)}
+.chapters{position:relative;z-index:5}
+.fly.on .chapters{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
+.ch{max-width:560px}
+.fly.on .ch{position:absolute;left:clamp(24px,13vw,200px);bottom:clamp(90px,14vh,150px);opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+.fly.init .ch{transition:none!important}
+.fly.on .ch.act{opacity:1;transform:none;filter:none;pointer-events:auto}
+.ch .k{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--red);display:flex;gap:12px;align-items:center}
+.ch .k::before{content:"";width:22px;height:1px;background:currentColor}
+.ch h3{font-size:clamp(34px,5vw,64px);letter-spacing:-.045em;margin:14px 0 14px;text-shadow:0 4px 40px rgba(0,0,0,.8)}
+.ch p{margin:0;color:#C3CFDF;font-size:clamp(15.5px,1.4vw,18px);max-width:46ch;text-shadow:0 2px 20px rgba(0,0,0,.9)}
+.ch .btn{margin-top:26px}
+.fly:not(.on) .chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px 32px;padding:0 0 120px}
+.fly:not(.on) .ch h3{font-size:30px}
+.fly.on .fly-stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(2,3,5,.6),transparent 45%),linear-gradient(0deg,rgba(2,3,5,.75),transparent 40%)}
+@media (max-width:820px){
+  .hud-tl,.hud-tr{top:88px}.hud-tl{left:30px}.hud-tr{right:30px}
+  .hud-steps,.hud-map,.hud-cross,.hud-bl{display:none!important}
+  .hud-frame{inset:14px}
+  .fly.on .ch{left:24px;right:24px;bottom:112px}
+  .hud-tl span:nth-child(2),.hud-tr span:first-child{display:none}
+  .hud-tr .big{font-size:18px}
+  .ch h3{font-size:32px}.ch p{font-size:15px}
+  .fly.on{height:700vh}
+}
 /* ===== comparsa ===== */
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -486,7 +556,7 @@ footer a:hover{color:var(--white)}
         <p class="lead hero-in" data-d="4">Siamo l'unità che viene chiamata <strong>quando un progetto è troppo complesso, troppo riservato o troppo urgente</strong> per chiunque altro. Cybersecurity, intelligenza artificiale, difesa: entriamo, risolviamo, consegniamo.</p>
         <div class="cta-row hero-in" data-d="5">
           <a class="btn btn-hot" href="#contatti">Richiedi un briefing <span class="ar">→</span></a>
-          <a class="btn btn-ghost" href="#missioni">Profili di missione</a>
+          <a class="btn btn-ghost" href="#ingresso">Entra nella base <span class="ar">↓</span></a>
         </div>
       </div>
     </div>
@@ -508,6 +578,35 @@ footer a:hover{color:var(--white)}
       <span class="f">Impossibile</span><span class="x">///</span><span>è solo un requisito</span><span class="x">///</span><span class="f">Missioni riservate</span><span class="x">///</span><span>Tecnologia di frontiera</span><span class="x">///</span><span class="f">Zero compromessi</span><span class="x">///</span><span>Need-to-know</span><span class="x">///</span>
     </div>
   </div>
+
+
+  <!-- ================= VOLO NEL SETTORE 7 ================= -->
+  <section class="fly" id="ingresso" aria-label="Ingresso nella base: visita virtuale">
+    <div class="fly-stage">
+      <canvas id="fly" aria-hidden="true"></canvas>
+      <div class="hud-x" aria-hidden="true">
+        <div class="hud-frame"><i></i><i></i><i></i><i></i></div>
+        <div class="hud-cross"><b></b></div>
+        <div class="hud hud-tl"><span class="rec">REC · DRONE CAM 07</span><span>T+ <b id="hud-tc">00:00:00.00</b></span><span>QUOTA <b id="hud-dep">-0.0 m</b></span></div>
+        <div class="hud hud-tr"><span>SETTORE 7 · LIVELLO <b id="hud-lvl">1/6</b></span><span class="big" id="hud-sec">ACCESSO</span><span>AVANZAMENTO <b id="hud-pct">000%</b></span></div>
+        <ol class="hud-steps"><span id="hud-bar"><i></i></span><li>Accesso</li><li>Corridoio</li><li>Sala server</li><li>War room</li><li>Lab IA</li><li>Core</li></ol>
+        <div class="hud-map"><small>MAPPA</small><svg viewBox="0 0 80 160"><g id="hud-rooms" fill="none" stroke="rgba(110,160,255,.35)"></g><polyline id="hud-path" fill="none" stroke="rgba(0,229,255,.45)" stroke-dasharray="2 2"/><g id="hud-fov"><path d="M0 0 L-7 -16 L7 -16 Z" fill="rgba(0,229,255,.18)"/></g><circle id="hud-dot" r="2.6" fill="#FF2D3D"/></svg></div>
+        <div class="hud hud-bl"><span id="hud-xyz">X 0  Y 0  Z 0</span><span>VELOCITÀ <b id="hud-spd">0.0 m/s</b></span><span>SEGNALE <b style="color:var(--fluo)">CIFRATO · STABILE</b></span></div>
+      </div>
+      <div class="wrap fly-intro">
+        <span class="tag red">Ingresso nella base</span>
+        <h2 style="margin-top:22px">Settore 7.<br><span class="grad-cool">Accesso riservato.</span></h2>
+      </div>
+      <div class="wrap chapters">
+        <div class="ch"><span class="k">01 · Accesso</span><h3>Benvenuti nel perimetro.</h3><p>Verifica biometrica completata. Da qui in avanti, ogni passo è tracciato e ogni informazione è classificata.</p></div>
+        <div class="ch"><span class="k">02 · Corridoio operativo</span><h3>Ogni dato è sorvegliato.</h3><p>Flussi cifrati scorrono lungo le pareti. È qui che nasce la nostra cybersecurity: monitoraggio continuo, nessun punto cieco.</p></div>
+        <div class="ch"><span class="k">03 · Sala server</span><h3>Potenza di calcolo dedicata.</h3><p>Hardware di ultima generazione e ambienti isolati, riservati a ogni singola missione.</p></div>
+        <div class="ch"><span class="k">04 · War room</span><h3>Dove si pianificano le missioni.</h3><p>Intelligence multi-sorgente, situational awareness, decisioni in tempo reale su scala globale.</p></div>
+        <div class="ch"><span class="k">05 · Lab IA</span><h3>La prossima tecnologia, oggi.</h3><p>Reti neurali addestrate su dati che non lasciano mai il perimetro. Ciò che altrove è sperimentale, qui è operativo.</p></div>
+        <div class="ch"><span class="k">06 · Core · EVA</span><h3>Il cuore dell'unità.</h3><p>Da qui partono le missioni che gli altri rifiutano.</p><a class="btn btn-hot" href="#contatti">Richiedi un briefing <span class="ar">→</span></a></div>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= DOSSIER ================= -->
   <section class="dossier" id="dossier">
@@ -1151,5 +1250,6 @@ footer a:hover{color:var(--white)}
   })();
 })();
 </script>
+<script type="module" src="js/fly.js"></script>
 </body>
 </html>
