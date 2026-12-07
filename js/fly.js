@@ -208,7 +208,7 @@ function lightStrip(x, y, z, w, d, c = 0xd8f4ff) { const m = new THREE.Mesh(new 
    SCHERMI OLOGRAFICI (pool di texture animate ad alta risoluzione)
    ===================================================================== */
 const SW = mobile ? 512 : 1024, SH = SW * 9 / 16, SK = SW / 512;
-const KINDS = ['graph', 'map', 'code', 'radar', 'bars', 'id', 'net', 'terrain'];
+const KINDS = ['dna', 'graph', 'map', 'code', 'radar', 'bars', 'id', 'net', 'terrain'];
 const CODE = ['> handshake 0x7F3A ... OK', '> decrypt --aes256 payload', '> trace route: 12 hop', '> anomaly score 0.031', '> eva.infer(batch=512)', '> key rotation: kyber-1024', '> perimetro integro', '> sigint feed: attivo', '> match pattern #4471', '> canale cifrato stabilito', '> hash verify sha3-512 OK', '> sandbox-03: isolata'];
 const TITLES = ['SIGINT // FLUSSO', 'THREAT MAP', 'EVA-CORE', 'PERIMETRO', 'TRAFFICO RETE', 'ACCESSO', 'RETE NEURALE', 'TARGET LOCK', 'OSINT FEED', 'TELEMETRIA', 'TOPOGRAFIA', 'ANALISI'];
 const pool = [];
@@ -260,6 +260,23 @@ function drawScreen(s, t) {
   } else if (k === 'net') {
     const P = s.pts; g.globalAlpha = .3; for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) if (Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]) < 85) { g.beginPath(); g.moveTo(P[i][0], P[i][1]); g.lineTo(P[j][0], P[j][1]); g.stroke(); }
     g.globalAlpha = 1; P.forEach((p, i) => { g.fillStyle = (i + (t * 3 | 0)) % 7 ? col : '#ff7a1a'; g.fillRect(p[0] - 2.5, p[1] - 2.5, 5, 5); });
+  } else if (k === 'dna') {
+    const L = 'ACGT', BC = { A: '#00e5ff', C: '#ff2d3d', G: '#3dffb4', T: '#ff7a1a' }, cols = 30, off = (t * 5 | 0);
+    const hs = n => { const v = Math.sin(n * 12.9898 + s.seed * 7.1) * 43758.5453; return v - Math.floor(v); };
+    const cur = (t * 9 | 0) % cols;
+    g.globalAlpha = .14; g.fillStyle = col; g.fillRect(X0 + cur * 13.6 - 2, 40, 13, 196);
+    for (let r = 0; r < 6; r++) {
+      const y = 58 + r * 31, blk = r >> 1, ref = r & 1;
+      g.globalAlpha = .55; g.fillStyle = col; g.font = `9px ${MONO}`; g.fillText(ref ? 'RIF' : 'SOG', X0, y - 13);
+      g.font = `bold 12px ${MONO}`;
+      for (let i = 0; i < cols; i++) {
+        const n = i + off + blk * 997; let b = L[Math.floor(hs(n) * 4)]; let mm = false;
+        if (ref && hs(n + .37) > .92) { b = L[(L.indexOf(b) + 1 + Math.floor(hs(n + .71) * 3)) % 4]; mm = true; }
+        g.globalAlpha = i === cur ? 1 : .82; g.fillStyle = mm ? '#ff2d3d' : BC[b]; g.fillText(b, X0 + i * 13.6, y);
+        if (mm) { g.globalAlpha = .8; g.fillRect(X0 + i * 13.6, y + 3, 9, 1.5); }
+      }
+    }
+    g.globalAlpha = 1; g.fillStyle = '#3dffb4'; g.font = `10px ${MONO}`; g.fillText(`ALLINEAMENTO ${(99.1 + Math.sin(t) * .5).toFixed(2)}% · VARIANTI ${3 + (t * .5 | 0) % 4}`, X0, 258);
   } else if (k === 'terrain') {
     for (let l = 0; l < 14; l++) { g.globalAlpha = .2 + l / 20; g.beginPath(); for (let x = 0; x <= X1 - X0; x += 4) { const y = 60 + l * 14 + Math.sin(x * .02 + l * .5 + s.seed) * 12 + Math.sin(x * .05 - l + t * .5) * 6; x ? g.lineTo(X0 + x, y) : g.moveTo(X0, y); } g.stroke(); }
     g.globalAlpha = 1; g.fillStyle = '#ff7a1a'; const tx = X0 + ((t * 30) % (X1 - X0)); g.fillRect(tx - 3, 140, 6, 6);
@@ -304,7 +321,7 @@ const DOOR_Y = 2.25;
   for (const s of [-1, 1]) { const w = plane(20, 11, wallMat(5, 2.75)); w.rotation.y = s * -Math.PI / 2; w.position.set(s * 18, 5.5, 9); add(w); }
   { const c = plane(36, 20, wallMat(9, 5, 0x8090a8)); c.rotation.x = Math.PI / 2; c.position.set(0, 11, 9); add(c); }
   shaft(0, 10.3, 9, 3.2, 10, C.cy, .1); shaft(-8, 10.3, 5, 2.4, 10, C.rd, .1); shaft(8, 10.3, 5, 2.4, 10, C.rd, .1);
-  for (const s of [-1, 1]) { const a = screen(4.4, 2.5, s < 0 ? 'id' : 'radar'); a.position.set(s * 8.4, 5.9, .25); add(a); const b = screen(4.4, 2.5, s < 0 ? 'code' : 'bars'); b.position.set(s * 8.4, 2.9, .25); add(b); }
+  for (const s of [-1, 1]) { const a = screen(4.4, 2.5, s < 0 ? 'dna' : 'id'); a.position.set(s * 8.4, 5.9, .25); add(a); const b = screen(4.4, 2.5, s < 0 ? 'code' : 'radar'); b.position.set(s * 8.4, 2.9, .25); add(b); }
   // insegna
   const sc = canvasTex(2048, 256, (g) => { g.fillStyle = '#ff2d3d'; g.shadowColor = '#ff2d3d'; g.shadowBlur = 18; g.font = `700 88px ${MONO}`; g.textAlign = 'center'; g.fillText('SETTORE 7  ·  ACCESSO RISERVATO', 1024, 120); g.shadowColor = '#00e5ff'; g.fillStyle = '#00e5ff'; g.font = `500 46px ${MONO}`; g.fillText('LIVELLO OMEGA · SOLO PERSONALE AUTORIZZATO', 1024, 205); });
   const sign = plane(10, 1.25, new THREE.MeshBasicMaterial({ map: sc, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); sign.position.set(0, 7.6, .3); add(sign);
@@ -324,11 +341,90 @@ for (const s of [-1, 1]) {
   const seam = new THREE.Mesh(new THREE.BoxGeometry(.04, 6.4, .05), glow(C.cy)); seam.position.set(s * .02, 0, .3); grp.add(seam);
   doorHalves.push({ grp, s }); add(grp);
 }
-const laser = new THREE.Group(); add(laser); laser.position.set(0, 0, 4.5);
-const laserLines = [];
-for (let i = 0; i < 11; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(6.4, .012, .012), glow(C.rd)); l.userData.o = i / 11; laser.add(l); laserLines.push(l); }
-const laserV = new THREE.Mesh(new THREE.BoxGeometry(.015, 4.6, .015), glow(C.rd)); laserV.position.y = 2.3; laser.add(laserV);
-for (const s of [-1, 1]) { const em = new THREE.Mesh(new THREE.BoxGeometry(.25, 4.8, .25), metal); em.position.set(s * 3.4, 2.4, 0); laser.add(em); const e2 = new THREE.Mesh(new THREE.BoxGeometry(.05, 4.4, .05), glow(C.rd)); e2.position.set(s * 3.27, 2.4, 0); laser.add(e2); }
+/* ---------- DNA: sequenziamento del soggetto davanti al caveau ---------- */
+const DNA = new THREE.Group(); DNA.position.set(0, 0, 4.6); add(DNA);
+const strands = [new THREE.Group(), new THREE.Group()]; strands.forEach(g => DNA.add(g));
+const HX = { r: .95, y0: .45, y1: 6.5, turns: 3.25, steps: mobile ? 46 : 66 };
+const helixPt = (t, f, o = new THREE.Vector3()) => { const a = t * HX.turns * Math.PI * 2 + f; return o.set(Math.cos(a) * HX.r, HX.y0 + t * (HX.y1 - HX.y0), Math.sin(a) * HX.r); };
+class Helix extends THREE.Curve { constructor(f) { super(); this.f = f; } getPoint(t, o = new THREE.Vector3()) { return helixPt(t, this.f, o); } }
+const BASE = { A: new THREE.Color(C.cy), T: new THREE.Color(C.or), C: new THREE.Color(C.rd), G: new THREE.Color(C.gr) }, PAIR = { A: 'T', T: 'A', C: 'G', G: 'C' };
+const dnaRungs = [], seq = Array.from({ length: HX.steps }, () => 'ACGT'[Math.random() * 4 | 0]);
+{
+  const PH = [0, Math.PI * .82];                       // solco maggiore e minore, come nel DNA reale
+  const rungGeo = new THREE.CylinderGeometry(.032, .032, 1, 10), nodeGeo = new THREE.SphereGeometry(.075, 16, 12);
+  const up = new THREE.Vector3(0, 1, 0), m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), mid = new THREE.Vector3(), dir = new THREE.Vector3(), P = new THREE.Vector3(), A = new THREE.Vector3();
+  PH.forEach((f, k) => {
+    const g = strands[k], col = k ? 0x2f8bff : C.cy;
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new Helix(f), 520, .04, 10), glow(col)));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new Helix(f), 260, .11, 8), glow(col, .12)));
+    const nodes = new THREE.InstancedMesh(nodeGeo, glow(0xffffff), HX.steps);
+    const rungs = new THREE.InstancedMesh(rungGeo, new THREE.MeshBasicMaterial({ toneMapped: false }), HX.steps);
+    for (let i = 0; i < HX.steps; i++) {
+      const t = (i + .5) / HX.steps; helixPt(t, f, P); A.set(0, P.y, 0);
+      // il punto d'incontro delle due metà è spostato verso il solco minore
+      const other = helixPt(t, PH[1 - k], new THREE.Vector3()); A.copy(P).lerp(other, .5);
+      mid.copy(P).add(A).multiplyScalar(.5); dir.copy(A).sub(P); const len = dir.length() - .02;
+      q.setFromUnitVectors(up, dir.normalize()); sc.set(1, len, 1); m.compose(mid, q, sc); rungs.setMatrixAt(i, m);
+      m.makeTranslation(P.x, P.y, P.z); nodes.setMatrixAt(i, m);
+      const b = k ? PAIR[seq[i]] : seq[i]; rungs.setColorAt(i, BASE[b]); nodes.setColorAt(i, new THREE.Color(col));
+      dnaRungs.push({ mesh: rungs, i, y: P.y, base: BASE[b] });
+    }
+    g.add(rungs, nodes);
+  });
+  // asse, emettitori e anelli di scansione
+  const axis = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, HX.y1 - HX.y0, 6), glow(C.cy, .35)); axis.position.y = (HX.y0 + HX.y1) / 2; DNA.add(axis);
+  for (const [y, fl] of [[0, 1], [6.95, -1]]) {
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.9, .22, 64), metal); base.position.y = y + .11 * fl; DNA.add(base);
+    for (const [r, c, o] of [[1.45, C.cy, 1], [1.75, C.bl, .6], [2.2, C.cy, .3]]) { const l = loop(circle(r, 0, 128), c, o); l.position.y = y + .24 * fl; DNA.add(l); }
+    const tk = []; for (let k = 0; k < 64; k++) { const a = k / 64 * Math.PI * 2, r2 = k % 8 ? 2.3 : 2.5; tk.push(Math.cos(a) * 2.2, y + .24 * fl, Math.sin(a) * 2.2, Math.cos(a) * r2, y + .24 * fl, Math.sin(a) * r2); } DNA.add(lineSeg(tk, C.cy, .7));
+  }
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 6.7, 48, 1, true), new THREE.MeshBasicMaterial({ color: C.cy, map: shaftTex, transparent: true, opacity: .07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); beam.position.y = 3.45; DNA.add(beam);
+}
+const scanRing = new THREE.Group(); DNA.add(scanRing);
+{ const t1 = new THREE.Mesh(new THREE.TorusGeometry(1.55, .018, 8, 160), glow(C.cy)); t1.rotation.x = Math.PI / 2; scanRing.add(t1);
+  const t2 = loop(circle(1.85, 0, 160), C.cy, .45); scanRing.add(t2);
+  const disc = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.55, 96), new THREE.MeshBasicMaterial({ color: C.cy, transparent: true, opacity: .12, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })); disc.rotation.x = -Math.PI / 2; scanRing.add(disc); }
+// particelle che risalgono lungo l'elica
+const DP = mobile ? 160 : 360, dpPos = new Float32Array(DP * 3), dpCol = new Float32Array(DP * 3), dpT = Float32Array.from({ length: DP }, Math.random), dpF = Float32Array.from({ length: DP }, () => Math.random() < .5 ? 0 : Math.PI * .82), dpR = Float32Array.from({ length: DP }, () => R(1.05, 1.5));
+for (let i = 0; i < DP; i++) { const c = new THREE.Color(Math.random() < .2 ? C.or : C.cy); dpCol.set([c.r, c.g, c.b], i * 3); }
+const dpGeo = new THREE.BufferGeometry(); dpGeo.setAttribute('position', new THREE.BufferAttribute(dpPos, 3)); dpGeo.setAttribute('color', new THREE.BufferAttribute(dpCol, 3)); DNA.add(new THREE.Points(dpGeo, pmat(.06)));
+// lettere delle basi che fluttuano attorno all'elica
+const letters = [];
+{ const lt = {}; for (const b of 'ACGT') lt[b] = canvasTex(128, 128, g => { g.font = `700 84px ${MONO}`; g.textAlign = 'center'; g.fillStyle = '#' + BASE[b].getHexString(); g.shadowColor = g.fillStyle; g.shadowBlur = 18; g.fillText(b, 64, 94); });
+  for (let i = 0; i < (mobile ? 22 : 46); i++) { const b = 'ACGT'[i % 4], sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: lt[b], transparent: true, opacity: .75, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); sp.scale.setScalar(R(.16, .3)); sp.userData = { a: R(0, 6.28), r: R(1.9, 3.2), y: R(.3, 6.8), v: R(.15, .45) }; DNA.add(sp); letters.push(sp); } }
+// etichetta olografica con il soggetto in analisi
+const dnaLabelC = document.createElement('canvas'); dnaLabelC.width = 1024; dnaLabelC.height = 200;
+const dnaLabelT = new THREE.CanvasTexture(dnaLabelC); dnaLabelT.colorSpace = THREE.SRGBColorSpace;
+const dnaLabel = plane(4.6, .9, new THREE.MeshBasicMaterial({ map: dnaLabelT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); dnaLabel.position.set(0, 7.55, 4.6); add(dnaLabel);
+let dnaLabelKey = '';
+function drawDnaLabel(id, pct, done) {
+  const key = id + pct + done; if (key === dnaLabelKey) return; dnaLabelKey = key;
+  const g = dnaLabelC.getContext('2d'); g.clearRect(0, 0, 1024, 200);
+  const col = done ? '#3dffb4' : '#00e5ff'; g.strokeStyle = col; g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 12; g.lineWidth = 3;
+  g.strokeRect(8, 8, 1008, 184); g.font = `600 40px ${MONO}`; g.fillText(done ? 'IDENTITÀ ACQUISITA' : 'SEQUENZIAMENTO SOGGETTO', 36, 72);
+  g.font = `500 30px ${MONO}`; g.fillText(id, 36, 140); g.textAlign = 'right'; g.font = `700 64px ${MONO}`; g.fillText(String(pct).padStart(3, '0') + '%', 988, 150); g.textAlign = 'left';
+  g.globalAlpha = .35; g.fillRect(36, 166, 600, 8); g.globalAlpha = 1; g.fillRect(36, 166, 600 * pct / 100, 8);
+  dnaLabelT.needsUpdate = true;
+}
+// flussi di codice che lavorano attorno al caveau
+const streams = [];
+function codeStream(kind) {
+  const w = mobile ? 256 : 512, h = w * 4, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), u = w / 256;
+  g.font = `${11 * u}px ${MONO}`; const hex = '0123456789ABCDEF';
+  const ALGO = ['seq = acquisisci(soggetto)', 'for b in seq:', '  m = allinea(b, rif)', '  if m.score < 0.97:', '    segnala(b.pos)', 'h = sha3_512(seq)', 'firma = kyber.sign(h)', 'perimetro.verifica(firma)', 'eva.profilo(soggetto)', 'return ACCESSO_OK', 'k = kmer(seq, 21)', 'idx = bwt(k)', 'score += match(idx)', 'clearance = OMEGA'];
+  for (let y = 14 * u, i = 0; y < h; y += 14 * u, i++) {
+    if (kind === 'hex') { g.fillStyle = i % 9 ? 'rgba(0,229,255,.75)' : '#3dffb4'; let t = ''; for (let k = 0; k < 8; k++) t += hex[Math.random() * 16 | 0] + hex[Math.random() * 16 | 0] + ' '; g.fillText(t, 6 * u, y); }
+    else if (kind === 'seq') { let x = 6 * u; for (let k = 0; k < 16; k++) { const b = 'ACGT'[Math.random() * 4 | 0]; g.fillStyle = '#' + BASE[b].getHexString(); g.fillText(b, x, y); x += 14.5 * u; } }
+    else { const l = ALGO[i % ALGO.length]; g.fillStyle = /^\s/.test(l) ? 'rgba(160,200,255,.8)' : /return|clearance/.test(l) ? '#ff7a1a' : '#00e5ff'; g.fillText(String(i).padStart(3, '0') + '  ' + l, 6 * u, y); }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, .35); t.anisotropy = ANISO;
+  const m = plane(1.25, 5.2, new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, alphaMap: shaftTex }));
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.25, 5.2)), lmat(C.cy, .25)));
+  streams.push({ m, t, v: R(.04, .11) }); return m;
+}
+for (const [x, z, k] of [[-2.7, 4.0, 'algo'], [-3.9, 4.7, 'hex'], [-5.0, 5.6, 'seq'], [2.7, 4.0, 'seq'], [3.9, 4.7, 'algo'], [5.0, 5.6, 'hex']]) {
+  const m = codeStream(k); m.position.set(x, 3.1, z); m.rotation.y = -Math.sign(x) * .35; add(m);
+}
 
 /* ---------- 2 · CORRIDOIO ESAGONALE ---------- */
 const HEX_R = 2.7, HEX_CY = HEX_R * Math.sin(Math.PI / 3);
@@ -625,7 +721,60 @@ const TINT = [[1.06, .96, .97], [.97, 1, 1.06], [.94, 1, 1.1], [.95, 1.04, 1.06]
   $('#hud-rooms').innerHTML = rooms.map(([x, z, w, d]) => { const [a, b] = map(x - w / 2, z + d / 2), [c2, e] = map(x + w / 2, z - d / 2); return `<rect x="${a}" y="${b}" width="${c2 - a}" height="${e - b}"/>`; }).join('');
 }
 const GL = '!<>-_/[]{}=+*^?#01ΔΣΩ';
-const scramble = el => { const o = el.dataset.t || (el.dataset.t = el.textContent); const t0 = performance.now(); const st = t => { const p = Math.min(1, (t - t0) / 600), k = o.length * p | 0; el.textContent = o.slice(0, k) + [...o.slice(k)].map(c => c === ' ' ? ' ' : GL[Math.random() * GL.length | 0]).join(''); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
+const midW = matchMedia('(max-width: 1180px)');
+/* Profilo del visitatore: tutto ciò che il browser espone, letto in locale. Nulla viene salvato o inviato. */
+const scan = (() => {
+  const el = document.getElementById('scan'); const ua = navigator.userAgent, mm = r => (ua.match(r) || [])[1];
+  const os = /iPhone|iPod/.test(ua) ? 'iOS' : /iPad/.test(ua) || (/Mac OS X/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPadOS' : /Android/.test(ua) ? 'Android ' + (mm(/Android (\d+)/) || '') : /Mac OS X/.test(ua) ? 'macOS' : /Windows/.test(ua) ? 'Windows' : /CrOS/.test(ua) ? 'ChromeOS' : /Linux/.test(ua) ? 'Linux' : 'Non identificato';
+  const br = mm(/Edg\/(\d+)/) ? 'Edge ' + mm(/Edg\/(\d+)/) : mm(/OPR\/(\d+)/) ? 'Opera ' + mm(/OPR\/(\d+)/) : mm(/Firefox\/(\d+)/) ? 'Firefox ' + mm(/Firefox\/(\d+)/) : mm(/CriOS\/(\d+)/) ? 'Chrome ' + mm(/CriOS\/(\d+)/) : mm(/Chrome\/(\d+)/) ? 'Chrome ' + mm(/Chrome\/(\d+)/) : mm(/Version\/(\d+).*Safari/) ? 'Safari ' + mm(/Version\/(\d+)/) : 'Non identificato';
+  let gpu = '—'; try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); gpu = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); const m = gpu.match(/ANGLE \((?:[^,]*),\s*([^,(]+)/); if (m) gpu = m[1]; gpu = gpu.replace(/ANGLE Metal Renderer: /, '').replace(/\s*(Direct3D|vs_|ps_|OpenGL).*$/, '').trim().slice(0, 30); } catch (e) {}
+  const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return '—'; } })();
+  const con = navigator.connection, net = con && con.effectiveType ? con.effectiveType.toUpperCase() + (con.downlink ? ` · ~${con.downlink} Mbps` : '') : 'Non dichiarata';
+  let ref = 'Accesso diretto'; try { if (document.referrer) { const h = new URL(document.referrer).hostname; ref = h === location.hostname ? 'Navigazione interna' : h; } } catch (e) {}
+  const touch = navigator.maxTouchPoints > 0;
+  const raw = [ua, window.screen.width, window.screen.height, devicePixelRatio, tz, navigator.language, gpu, navigator.hardwareConcurrency].join('|');
+  let h = 2166136261; for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const hx = (h >>> 0).toString(16).toUpperCase().padStart(8, '0'), id = `EVO-${hx.slice(0, 4)}-${hx.slice(4)}`;
+  const t0 = performance.now(), pad = n => String(n).padStart(2, '0');
+  const items = [
+    ['Identificativo', () => id],
+    ['Sistema', () => os],
+    ['Browser', () => br],
+    ['Schermo', () => `${window.screen.width}×${window.screen.height} · ${+devicePixelRatio.toFixed(2)}x`],
+    ['Grafica', () => gpu],
+    ['Processore', () => `${navigator.hardwareConcurrency || '?'} core` + (navigator.deviceMemory ? ` · ${navigator.deviceMemory} GB` : '')],
+    ['Lingua', () => navigator.language || '—'],
+    ['Fuso orario', () => tz],
+    ['Ora locale', () => new Date().toLocaleTimeString('it-IT'), 1],
+    ['Rete', () => net],
+    ['Provenienza', () => ref],
+    ['Input', () => touch ? 'Touch' : 'Mouse e tastiera'],
+    ['Tema', () => matchMedia('(prefers-color-scheme: dark)').matches ? 'Scuro' : 'Chiaro'],
+    [touch ? 'Permanenza' : 'Puntatore', () => { if (touch) { const s = (performance.now() - t0) / 1000 | 0; return `${pad(s / 60 | 0)}:${pad(s % 60)}`; } return `X ${String(Math.round((mx + .5) * innerWidth)).padStart(4, '0')} · Y ${String(Math.round((my + .5) * innerHeight)).padStart(4, '0')}`; }, 1],
+  ];
+  if (!el) return { id, update() {} };
+  const list = el.querySelector('#scan-list');
+  list.innerHTML = items.map(([k]) => `<div><dt>${k}</dt><dd>—</dd></div>`).join('');
+  const rows = [...list.children], dds = rows.map(r => r.lastChild), shown = items.map(() => false);
+  const bar = el.querySelector('#scan-bar'), pctEl = el.querySelector('#scan-pct'), st = el.querySelector('#scan-st');
+  el.querySelector('#scan-id').textContent = id;
+  let lastState = '', tick = 0;
+  return { id, update(sp, done, cur) {
+    const lim = midW.matches ? .064 : .15; el.classList.toggle('show', cur < lim);
+    if (cur >= lim) return;
+    const n = sp * items.length;
+    items.forEach(([, f, live], i) => {
+      const vis = n > i + .25;
+      if (vis !== shown[i]) { shown[i] = vis; rows[i].classList.toggle('on', vis); if (vis) { dds[i].textContent = f(); scramble(dds[i], true); } }
+      else if (vis && live && ++tick % 6 === 0) dds[i].textContent = f();
+    });
+    bar.style.transform = `scaleX(${sp})`; pctEl.textContent = String(Math.round(sp * 100)).padStart(3, '0') + '%';
+    const state = done ? 'ok' : sp > 0 ? 'run' : 'idle';
+    if (state !== lastState) { lastState = state; el.dataset.state = state;
+      st.textContent = state === 'ok' ? 'PROFILO ACQUISITO · ACCESSO CONSENTITO' : state === 'run' ? 'ACQUISIZIONE DATI IN CORSO…' : 'SCORRI PER AVVIARE LA SCANSIONE'; }
+  } };
+})();
+const scramble = (el, fresh) => { const o = fresh ? (el.dataset.t = el.textContent) : el.dataset.t || (el.dataset.t = el.textContent); const t0 = performance.now(); const st = t => { const p = Math.min(1, (t - t0) / 600), k = o.length * p | 0; el.textContent = o.slice(0, k) + [...o.slice(k)].map(c => c === ' ' ? ' ' : GL[Math.random() * GL.length | 0]).join(''); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
 
 /* =====================================================================
    RISOLUZIONE ADATTIVA E CICLO
@@ -651,6 +800,8 @@ addEventListener('scroll', readScroll, { passive: true }); readScroll(); cur = t
 if (!mobile) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const P = new THREE.Vector3(), T = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+// la telecamera resta quasi ferma mentre il sistema scansiona il visitatore (0 → 6%), poi riprende il volo
+const camMap = x => x <= .06 ? x * (.02 / .06) : .02 + (x - .06) * (.98 / .94);
 const fogTarget = new THREE.Color(), tintTarget = new THREE.Color();
 let fpsT = 0, fpsN = 0, fps = 60, scrTimer = 0, slow = 0;
 
@@ -659,7 +810,7 @@ function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
   cur += (target - cur) * (1 - Math.exp(-dt * 3.2));
   const vel = (cur - prevCur) / Math.max(dt, 1e-3); prevCur = cur;
-  const u = Math.min(.9999, Math.max(0, cur));
+  const u = Math.min(.9999, Math.max(0, camMap(cur)));
   posCurve.getPointAt(u, P); tgtCurve.getPoint(posCurve.getUtoTmapping(u), T);
   smx += (mx - smx) * .05; smy += (my - smy) * .05;
   P.y += Math.sin(t * 1.4) * .03; P.x += Math.sin(t * .9) * .02;
@@ -667,10 +818,24 @@ function frame(now) {
   camera.position.copy(P); camera.up.copy(UP); camera.lookAt(T);
   camera.rotateZ(Math.sin(t * .6) * .005 - THREE.MathUtils.clamp(vel * .02, -.035, .035) * Math.sign(T.x - P.x || 1));
 
-  const open = ss(.03, .085, cur);
+  const open = ss(.03, .085, u);
   doorHalves.forEach(d => { d.grp.position.x = d.s * open * 3.6; });
-  laserLines.forEach(l => { l.position.y = ((l.userData.o + t * .35) % 1) * 4.6; l.visible = open < .95; });
-  laserV.position.x = Math.sin(t * 1.7) * 3; laserV.visible = open < .9;
+  // DNA: scansione, conferma e apertura delle due eliche
+  const sp = ss(.004, .058, cur), done = ss(.052, .062, cur), unz = ss(.062, .095, cur);
+  DNA.rotation.y += dt * (.35 + unz * 1.4);
+  strands[0].position.x = -unz * 3.5; strands[1].position.x = unz * 3.5;
+  strands[0].rotation.z = unz * .12; strands[1].rotation.z = -unz * .12;
+  const sy = HX.y0 + (Math.sin(t * 1.3) * .5 + .5) * (HX.y1 - HX.y0); scanRing.position.y = sy; scanRing.visible = unz < .6;
+  scanRing.scale.setScalar(1 + unz);
+  const tmpC = scanRing.userData.c || (scanRing.userData.c = new THREE.Color()), GRN = scanRing.userData.g || (scanRing.userData.g = new THREE.Color(C.gr));
+  for (const r of dnaRungs) { const k = Math.exp(-(((r.y - sy) / .45) ** 2)), on = r.y < HX.y0 + sp * (HX.y1 - HX.y0) ? 1 : .25; tmpC.copy(r.base).lerp(GRN, done).multiplyScalar((.3 + k * 1.6) * on + done * .5); r.mesh.setColorAt(r.i, tmpC); }
+  strands.forEach(g => { g.children[2].instanceColor.needsUpdate = true; });
+  for (let i = 0; i < DP; i++) { dpT[i] = (dpT[i] + dt * .05) % 1; const a = dpT[i] * HX.turns * Math.PI * 2 + dpF[i]; dpPos[i * 3] = Math.cos(a) * dpR[i]; dpPos[i * 3 + 1] = HX.y0 + dpT[i] * (HX.y1 - HX.y0); dpPos[i * 3 + 2] = Math.sin(a) * dpR[i]; }
+  dpGeo.attributes.position.needsUpdate = true;
+  for (const l of letters) { const d = l.userData; d.a += dt * d.v * .6; d.y += dt * d.v; if (d.y > 7) d.y = .2; l.position.set(Math.cos(d.a) * d.r * (1 + unz), d.y, Math.sin(d.a) * d.r); }
+  for (const st of streams) st.t.offset.y = (st.t.offset.y + dt * st.v) % 1;
+  drawDnaLabel(scan.id, Math.round(sp * 100), done > .5);
+  scan.update(sp, done > .5, cur);
   for (let i = 0; i < DATA_N; i++) { let z = dataPos[i * 3 + 2] + dataSpd[i] * dt; if (z > 0) z -= 60; dataPos[i * 3 + 2] = z; }
   dataGeo.attributes.position.needsUpdate = true;
   const L = LEDS; for (let k = 0; k < 80; k++) { const i = Math.random() * L.n | 0, on = Math.random() < .7 ? 1 : .05; L.cur[i * 3] = L.base[i * 3] * on; L.cur[i * 3 + 1] = L.base[i * 3 + 1] * on; L.cur[i * 3 + 2] = L.base[i * 3 + 2] * on; } L.g.attributes.color.needsUpdate = true;
@@ -684,7 +849,7 @@ function frame(now) {
   orbGeo.attributes.position.needsUpdate = true;
   scrTimer += dt; if (scrTimer > .07) { scrTimer = 0; drawScreen(pool[(Math.random() * pool.length) | 0], t); }
 
-  let c = 0; while (c < 5 && cur >= BOUNDS[c + 1]) c++;
+  let c = 0; while (c < 5 && u >= BOUNDS[c + 1]) c++;
   if (c !== chap) {
     if (chap !== -1) glitch = 1;
     chap = c;
@@ -699,6 +864,7 @@ function frame(now) {
     scramble(el.querySelector('.ch-h .k'));
     el.querySelectorAll('.rd:not(.in)').forEach((r, k) => setTimeout(() => r.classList.add('in'), 700 + k * 450));
   }
+  panels[0].el.classList.toggle('hold', midW.matches && cur < .062);
   { const p = panels[pan], pp = Math.min(1, Math.max(0, (cur - p.a) / (p.b - p.a))); p.el.style.setProperty('--pp', pp.toFixed(3));
     const g = p.el.querySelector('.g2');
     if (g) { // sul telefono le schede scorrono a pagine
